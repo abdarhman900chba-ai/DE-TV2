@@ -25,19 +25,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
-      url: `${baseUrl}/einrichtung/`,
+      url: `${baseUrl}/de/einrichtung/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/reseller-werden/`,
+      url: `${baseUrl}/de/reseller-werden/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.95,
     },
     {
-      url: `${baseUrl}/bewertungen/`,
+      url: `${baseUrl}/de/bewertungen/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.85,
@@ -73,19 +73,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // -------------------------------------------------------------------------
   const brandPages: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}/kostenlos-testen/`,
+      url: `${baseUrl}/de/kostenlos-testen/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/anbieter-iptv/`,
+      url: `${baseUrl}/de/anbieter-iptv/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.95,
     },
     {
-      url: `${baseUrl}/iptv-kaufen/`,
+      url: `${baseUrl}/de/iptv-kaufen/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.95,
@@ -103,7 +103,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
     {
-      url: `${baseUrl}/agb/`,
+      url: `${baseUrl}/de/agb/`,
       lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.3,
@@ -115,7 +115,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
     {
-      url: `${baseUrl}/rueckgabe/`,
+      url: `${baseUrl}/de/rueckgabe/`,
       lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.3,
@@ -126,7 +126,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 5. DYNAMIC CHANNEL CATEGORIES
   // -------------------------------------------------------------------------
   const channelPages: MetadataRoute.Sitemap = channelsData.map((category) => ({
-    url: `${baseUrl}/sender/${category.slug}/`,
+    url: `${baseUrl}/de/sender/${category.slug}/`,
     lastModified: now,
     changeFrequency: 'weekly',
     priority: 0.85,

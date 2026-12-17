@@ -556,7 +556,7 @@ export default function PricingPage() {
                 IPTV Paket Wählen
               </Link>
               <Link
-                href="/einrichtung/"
+                href="/de/einrichtung/"
                 className="w-full sm:w-auto text-center whitespace-nowrap px-8 py-4 rounded-full bg-white text-[#DD0000] font-black uppercase tracking-widest text-sm transition-transform hover:scale-105 border-2 border-white"
               >
                 IPTV Einrichtungsanleitung

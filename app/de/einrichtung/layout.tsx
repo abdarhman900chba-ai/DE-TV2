@@ -13,7 +13,7 @@ const clampDescription = (s: string, max = 160): string =>
 
 const SITE_URL = CONSTANTS.SITE_URL;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/einrichtung/`;
+const PAGE_URL = `${SITE_URL}/de/einrichtung/`;
 
 // ---------------------------------------------------------------------------
 // SEO STRINGS — Locked (Title 50–59, Desc 130–160)

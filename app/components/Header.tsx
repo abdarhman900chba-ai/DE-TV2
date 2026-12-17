@@ -46,7 +46,7 @@ export default function Header() {
   const navLinks = [
     { name: 'Startseite', href: '/de/' },
     { name: 'Preise', href: '/de/plans/' },
-    { name: 'Einrichtung', href: '/einrichtung/' },
+    { name: 'Einrichtung', href: '/de/einrichtung/' },
     { name: 'Blog', href: '/de/blog/' },
   ];
 

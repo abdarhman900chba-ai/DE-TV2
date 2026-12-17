@@ -43,6 +43,15 @@ const nextConfig: NextConfig = {
       '/datenschutz': '/de/datenschutz/',
       '/dmca': '/de/impressum/',
       '/impressum': '/de/impressum/',
+      '/agb': '/de/agb/',
+      '/anbieter-iptv': '/de/anbieter-iptv/',
+      '/bewertungen': '/de/bewertungen/',
+      '/einrichtung': '/de/einrichtung/',
+      '/iptv-kaufen': '/de/iptv-kaufen/',
+      '/kostenlos-testen': '/de/kostenlos-testen/',
+      '/reseller-werden': '/de/reseller-werden/',
+      '/rueckgabe': '/de/rueckgabe/',
+      '/sender/:slug': '/de/sender/:slug/',
     };
     return Object.entries(moved).map(([source, destination]) => ({ source, destination, permanent: true }));
   },

@@ -297,18 +297,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     keywords: category.keywords.join(', '),
     alternates: {
-      canonical: `${SITE_URL}/sender/${category.slug}/`,
+      canonical: `${SITE_URL}/de/sender/${category.slug}/`,
       languages: {
-        'de-DE': `${SITE_URL}/sender/${category.slug}/`,
-        'de-AT': `${SITE_URL}/sender/${category.slug}/`,
-        'de-CH': `${SITE_URL}/sender/${category.slug}/`,
-        'x-default': `${SITE_URL}/sender/${category.slug}/`,
+        'de-DE': `${SITE_URL}/de/sender/${category.slug}/`,
+        'de-AT': `${SITE_URL}/de/sender/${category.slug}/`,
+        'de-CH': `${SITE_URL}/de/sender/${category.slug}/`,
+        'x-default': `${SITE_URL}/de/sender/${category.slug}/`,
       },
     },
     openGraph: {
       title,
       description,
-      url: `${SITE_URL}/sender/${category.slug}/`,
+      url: `${SITE_URL}/de/sender/${category.slug}/`,
       type: 'website',
       locale: 'de_DE',
       siteName: BRAND,
@@ -364,17 +364,17 @@ export default async function ChannelCategoryPage({ params }: Props) {
     '@graph': [
       {
         '@type': 'BreadcrumbList',
-        '@id': `${SITE_URL}/sender/${category.slug}/#breadcrumb`,
+        '@id': `${SITE_URL}/de/sender/${category.slug}/#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE_URL}/de/` },
-          { '@type': 'ListItem', position: 2, name: 'Sender', item: `${SITE_URL}/#sender` },
-          { '@type': 'ListItem', position: 3, name: category.name, item: `${SITE_URL}/sender/${category.slug}/` },
+          { '@type': 'ListItem', position: 2, name: 'Sender', item: `${SITE_URL}/de/#sender` },
+          { '@type': 'ListItem', position: 3, name: category.name, item: `${SITE_URL}/de/sender/${category.slug}/` },
         ],
       },
       {
         '@type': 'CollectionPage',
-        '@id': `${SITE_URL}/sender/${category.slug}/#collection`,
-        url: `${SITE_URL}/sender/${category.slug}/`,
+        '@id': `${SITE_URL}/de/sender/${category.slug}/#collection`,
+        url: `${SITE_URL}/de/sender/${category.slug}/`,
         name: `${category.name} | ${BRAND}`,
         description: category.description,
         inLanguage: 'de-DE',
@@ -409,7 +409,7 @@ export default async function ChannelCategoryPage({ params }: Props) {
       },
       {
         '@type': 'FAQPage',
-        '@id': `${SITE_URL}/sender/${category.slug}/#faq`,
+        '@id': `${SITE_URL}/de/sender/${category.slug}/#faq`,
         mainEntity: category.faqs.map((faq) => ({
           '@type': 'Question',
           name: faq.question,
@@ -681,7 +681,7 @@ export default async function ChannelCategoryPage({ params }: Props) {
           <div className="w-full flex justify-center items-center my-10">
             <ShareButtons
               title={`${category.name} - ${BRAND}`}
-              url={`${SITE_URL}/sender/${category.slug}/`}
+              url={`${SITE_URL}/de/sender/${category.slug}/`}
             />
           </div>
 
@@ -695,7 +695,7 @@ export default async function ChannelCategoryPage({ params }: Props) {
                 .map((cat) => (
                   <Link
                     key={cat.slug}
-                    href={`/sender/${cat.slug}/`}
+                    href={`/de/sender/${cat.slug}/`}
                     className="p-4 bg-white/5 border border-white/10 rounded-xl hover:border-[#DD0000] hover:bg-white/10 transition-all text-center group"
                   >
                     <span className="text-xs sm:text-sm font-black uppercase text-[#FFFFFF] group-hover:text-[#FFCE00] transition-colors block">

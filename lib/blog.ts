@@ -605,7 +605,7 @@ export const blogPosts: BlogPost[] = [
       </ol>
 
       <p>
-        Wenn Sie diesen 5-Schritte-Prozess befolgen, minimieren Sie das Risiko eines Fehlkaufs auf nahezu null. Bei uns können Sie den Test über unsere <a href="/kostenlos-testen/" class="internal-link">Testseite</a> anfragen.
+        Wenn Sie diesen 5-Schritte-Prozess befolgen, minimieren Sie das Risiko eines Fehlkaufs auf nahezu null. Bei uns können Sie den Test über unsere <a href="/de/kostenlos-testen/" class="internal-link">Testseite</a> anfragen.
       </p>
 
       <h2>Was nach dem Kauf passiert</h2>
@@ -693,7 +693,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Bei uns können Sie in fünf Schritten seriös kaufen, ohne Risiko. Der 24-Stunden-Test ist kostenlos, die Aktivierung dauert 5 Minuten, und die Preise sind transparent. Wenn Sie sich unsicher sind, starten Sie mit dem <a href="/kostenlos-testen/" class="internal-link">kostenlosen Test</a>. Wenn Sie überzeugt sind, finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
+        Bei uns können Sie in fünf Schritten seriös kaufen, ohne Risiko. Der 24-Stunden-Test ist kostenlos, die Aktivierung dauert 5 Minuten, und die Preise sind transparent. Wenn Sie sich unsicher sind, starten Sie mit dem <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen Test</a>. Wenn Sie überzeugt sind, finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
       </p>
 
       <p>
@@ -891,7 +891,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Fünftens: Fragen Sie nach einem kostenlosen Test. Ein seriöser Anbieter bietet einen kostenlosen Test an – 24 Stunden, ohne Kreditkarte. Nutzen Sie diesen Test, um die Qualität zu prüfen, bevor Sie zahlen. Bei uns können Sie den Test über unsere <a href="/kostenlos-testen/" class="internal-link">Testseite</a> anfragen.
+        Fünftens: Fragen Sie nach einem kostenlosen Test. Ein seriöser Anbieter bietet einen kostenlosen Test an – 24 Stunden, ohne Kreditkarte. Nutzen Sie diesen Test, um die Qualität zu prüfen, bevor Sie zahlen. Bei uns können Sie den Test über unsere <a href="/de/kostenlos-testen/" class="internal-link">Testseite</a> anfragen.
       </p>
 
       <h2>Warum wir keine einzelnen Lines verkaufen</h2>
@@ -961,7 +961,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Wichtig ist: Kaufen Sie nur bei einem seriösen Anbieter. Fragen Sie nach Server-Standort, 4K-Bitrate und Support-Antwortzeit. Testen Sie den Service, bevor Sie zahlen. Bei uns können Sie mit unserem <a href="/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a> beginnen – ohne Kreditkarte, ohne Verpflichtung. Wenn es überzeugt, finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
+        Wichtig ist: Kaufen Sie nur bei einem seriösen Anbieter. Fragen Sie nach Server-Standort, 4K-Bitrate und Support-Antwortzeit. Testen Sie den Service, bevor Sie zahlen. Bei uns können Sie mit unserem <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a> beginnen – ohne Kreditkarte, ohne Verpflichtung. Wenn es überzeugt, finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
       </p>
 
       <p>
@@ -1231,7 +1231,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Wenn Sie unsicher sind, ob ein Angebot seriös ist, machen Sie den 5-Minuten-Test. Wenn Sie unseren Service selbst prüfen wollen, nutzen Sie unseren <a href="/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Ohne Kreditkarte, ohne Verpflichtung. Wenn es überzeugt, finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
+        Wenn Sie unsicher sind, ob ein Angebot seriös ist, machen Sie den 5-Minuten-Test. Wenn Sie unseren Service selbst prüfen wollen, nutzen Sie unseren <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Ohne Kreditkarte, ohne Verpflichtung. Wenn es überzeugt, finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
       </p>
 
       <p>
@@ -1353,7 +1353,7 @@ export const blogPosts: BlogPost[] = [
       </ol>
 
       <p>
-        Wenn Sie einen kostenlosen Test machen wollen, bevor Sie kaufen, geht es hier zum <a href="/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Ohne Kreditkarte, ohne Verpflichtung.
+        Wenn Sie einen kostenlosen Test machen wollen, bevor Sie kaufen, geht es hier zum <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Ohne Kreditkarte, ohne Verpflichtung.
       </p>
 
       <h2>Welche Pakete gibt es?</h2>
@@ -1622,7 +1622,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <ol>
-        <li><strong>Anfrage senden:</strong> Kurze WhatsApp-Nachricht an unser Team, oder Anfrage über die <a href="/kostenlos-testen/" class="internal-link">Testseite</a>. Ein Satz reicht.</li>
+        <li><strong>Anfrage senden:</strong> Kurze WhatsApp-Nachricht an unser Team, oder Anfrage über die <a href="/de/kostenlos-testen/" class="internal-link">Testseite</a>. Ein Satz reicht.</li>
         <li><strong>Zugangsdaten erhalten:</strong> Innerhalb von 5 Minuten erhalten Sie einen Xtream-Codes-Login. Keine Kreditkarte, keine Zahlungsdaten, kein Formular.</li>
         <li><strong>App installieren:</strong> Falls Sie noch keine IPTV-App haben, empfehlen wir IPTV Smarters Pro. Unsere Anleitung zu der Frage, <a href="/de/blog/welche-iptv-app-fire-stick/" class="internal-link">welche IPTV App auf den Fire Stick gehört</a>, führt die Installation in 5 Minuten durch.</li>
         <li><strong>Anmelden:</strong> Zugangsdaten in der App eingeben. Nach etwa 30 Sekunden lädt die Senderliste inklusive 7-Tage-EPG. Sie können sofort streamen.</li>
@@ -1834,7 +1834,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Schreiben Sie uns auf WhatsApp oder über unsere <a href="/kostenlos-testen/" class="internal-link">Testseite</a>. Ihre Zugangsdaten kommen innerhalb von 5 Minuten. Testen Sie Bildqualität, Stabilität und Support. Und dann entscheiden Sie.
+        Schreiben Sie uns auf WhatsApp oder über unsere <a href="/de/kostenlos-testen/" class="internal-link">Testseite</a>. Ihre Zugangsdaten kommen innerhalb von 5 Minuten. Testen Sie Bildqualität, Stabilität und Support. Und dann entscheiden Sie.
       </p>
 
       <p>
@@ -2166,7 +2166,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Wenn Sie selbst Erfahrungen sammeln möchten, nutzen Sie unseren <a href="/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Wenn Sie direkt kaufen möchten, finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
+        Wenn Sie selbst Erfahrungen sammeln möchten, nutzen Sie unseren <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Wenn Sie direkt kaufen möchten, finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
       </p>
 
       <p>
@@ -2315,7 +2315,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Wenn Sie IBO Player Pro selbst testen wollen, geht es hier zum <a href="/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>.
+        Wenn Sie IBO Player Pro selbst testen wollen, geht es hier zum <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>.
       </p>
 
       <h3>Platz 2: TiviMate – 8,6/10</h3>
@@ -2496,7 +2496,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Wichtig ist: Der beste Player nützt nichts, wenn der IPTV-Anbieter dahinter schwach ist. Genau deshalb empfehle ich Ihnen, mit einem <a href="/kostenlos-testen/" class="internal-link">kostenlosen Test von ${CONSTANTS.BRAND_NAME}</a> zu starten. Testen Sie unsere Server mit Ihrem Lieblings-Player. Wenn es nicht überzeugt, kostet es Sie nichts. Wenn es überzeugt – und das wird es – finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
+        Wichtig ist: Der beste Player nützt nichts, wenn der IPTV-Anbieter dahinter schwach ist. Genau deshalb empfehle ich Ihnen, mit einem <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen Test von ${CONSTANTS.BRAND_NAME}</a> zu starten. Testen Sie unsere Server mit Ihrem Lieblings-Player. Wenn es nicht überzeugt, kostet es Sie nichts. Wenn es überzeugt – und das wird es – finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
       </p>
 
       <p>
@@ -2639,7 +2639,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Wenn Sie IBO Player Pro selbst testen wollen, geht es hier zum <a href="/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Die App läuft mit jedem IPTV-Abo, aber natürlich am besten mit unserem.
+        Wenn Sie IBO Player Pro selbst testen wollen, geht es hier zum <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Die App läuft mit jedem IPTV-Abo, aber natürlich am besten mit unserem.
       </p>
 
       <h3>Platz 2: TiviMate – 8,7/10</h3>
@@ -2707,7 +2707,7 @@ export const blogPosts: BlogPost[] = [
       </ol>
 
       <p>
-        Wenn Sie IBO Player Pro noch nicht heruntergeladen haben, können Sie den aktuellen Download-Link über unseren <a href="/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a> erhalten. Dort finden Sie auch Schritt-für-Schritt-Anleitungen für jedes Fire Stick Modell.
+        Wenn Sie IBO Player Pro noch nicht heruntergeladen haben, können Sie den aktuellen Download-Link über unseren <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a> erhalten. Dort finden Sie auch Schritt-für-Schritt-Anleitungen für jedes Fire Stick Modell.
       </p>
 
       <h2>Warum ${CONSTANTS.BRAND_NAME} die beste Basis für jede IPTV App ist</h2>
@@ -2796,7 +2796,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Wichtig ist: Die beste App nützt nichts, wenn der IPTV-Anbieter dahinter schwach ist. Genau deshalb empfehle ich Ihnen, mit einem <a href="/kostenlos-testen/" class="internal-link">kostenlosen Test von ${CONSTANTS.BRAND_NAME}</a> zu starten. Testen Sie unsere Server mit IBO Player Pro. Wenn es nicht überzeugt, kostet es Sie nichts. Wenn es überzeugt – und das wird es – finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
+        Wichtig ist: Die beste App nützt nichts, wenn der IPTV-Anbieter dahinter schwach ist. Genau deshalb empfehle ich Ihnen, mit einem <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen Test von ${CONSTANTS.BRAND_NAME}</a> zu starten. Testen Sie unsere Server mit IBO Player Pro. Wenn es nicht überzeugt, kostet es Sie nichts. Wenn es überzeugt – und das wird es – finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
       </p>
 
       <p>
@@ -2962,7 +2962,7 @@ export const blogPosts: BlogPost[] = [
       <h3>5. Über 10.000 zufriedene Kunden in DACH</h3>
 
       <p>
-        Seit unserer Gründung haben über 10.000 Haushalte in Deutschland, Österreich und der Schweiz unseren Service genutzt. Wenn Sie echte Bewertungen lesen wollen, besuchen Sie unsere <a href="/bewertungen/" class="internal-link">Bewertungsseite</a>. Dort finden Sie auch kritische Stimmen, die wir bewusst nicht löschen. Nur so entsteht ein ehrliches Bild. Wer nur Fünf-Sterne-Bewertungen zeigt, hat sie entweder gekauft oder gelöscht.
+        Seit unserer Gründung haben über 10.000 Haushalte in Deutschland, Österreich und der Schweiz unseren Service genutzt. Wenn Sie echte Bewertungen lesen wollen, besuchen Sie unsere <a href="/de/bewertungen/" class="internal-link">Bewertungsseite</a>. Dort finden Sie auch kritische Stimmen, die wir bewusst nicht löschen. Nur so entsteht ein ehrliches Bild. Wer nur Fünf-Sterne-Bewertungen zeigt, hat sie entweder gekauft oder gelöscht.
       </p>
 
       <h2>Die Vergleichstabelle: Wer ist wirklich der Beste?</h2>
@@ -3006,7 +3006,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Wenn Sie diesen Test bei uns machen möchten, geht es hier direkt zum <a href="/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Stellen Sie uns die drei Fragen – wir antworten garantiert innerhalb von 5 Minuten.
+        Wenn Sie diesen Test bei uns machen möchten, geht es hier direkt zum <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Stellen Sie uns die drei Fragen – wir antworten garantiert innerhalb von 5 Minuten.
       </p>
 
       <img src="/img/blog/article-03/image-03.webp" alt="Anbieter IPTV selbst testen mit WhatsApp-Anfrage" />
@@ -3084,7 +3084,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Wenn Sie selbst überzeugt werden wollen, nutzen Sie unseren <a href="/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Wenn Sie direkt kaufen möchten, finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>. Und wenn Sie noch mehr über die anderen Anbieter wissen wollen, lesen Sie unseren großen <a href="/de/blog/iptv-anbieter-vergleich-echte-messwerte/" class="internal-link">Anbieter IPTV Vergleich mit echten Messwerten</a> oder den Artikel zu den <a href="/de/blog/ehrlichsten-iptv-anbieter-deutschlands-test/" class="internal-link">ehrlichsten IPTV Anbietern Deutschlands</a>.
+        Wenn Sie selbst überzeugt werden wollen, nutzen Sie unseren <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Wenn Sie direkt kaufen möchten, finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>. Und wenn Sie noch mehr über die anderen Anbieter wissen wollen, lesen Sie unseren großen <a href="/de/blog/iptv-anbieter-vergleich-echte-messwerte/" class="internal-link">Anbieter IPTV Vergleich mit echten Messwerten</a> oder den Artikel zu den <a href="/de/blog/ehrlichsten-iptv-anbieter-deutschlands-test/" class="internal-link">ehrlichsten IPTV Anbietern Deutschlands</a>.
       </p>
 
       <p>
@@ -3239,7 +3239,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Wenn Sie selbst testen wollen, geht es hier zum <a href="/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Ohne Kreditkarte, ohne Verpflichtung.
+        Wenn Sie selbst testen wollen, geht es hier zum <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Ohne Kreditkarte, ohne Verpflichtung.
       </p>
 
       <h3>Platz 2: GermanStream TV – 8,4/10</h3>
@@ -3323,7 +3323,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Viertens: Über 10.000 Haushalte in Deutschland, Österreich und der Schweiz nutzen unseren Service bereits. Wenn Sie echte Bewertungen lesen wollen, besuchen Sie unsere <a href="/bewertungen/" class="internal-link">Bewertungsseite</a>. Dort finden Sie auch kritische Stimmen, die wir nicht löschen.
+        Viertens: Über 10.000 Haushalte in Deutschland, Österreich und der Schweiz nutzen unseren Service bereits. Wenn Sie echte Bewertungen lesen wollen, besuchen Sie unsere <a href="/de/bewertungen/" class="internal-link">Bewertungsseite</a>. Dort finden Sie auch kritische Stimmen, die wir nicht löschen.
       </p>
 
       <img src="/img/blog/article-02/image-03.webp" alt="Beste IPTV Anbieter Deutschland Vergleich mit Kundenbewertungen" />
@@ -3388,7 +3388,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Wenn Sie diesen Test bei uns machen möchten, geht es hier direkt zum <a href="/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Stellen Sie uns die drei Fragen – wir antworten garantiert innerhalb von 5 Minuten.
+        Wenn Sie diesen Test bei uns machen möchten, geht es hier direkt zum <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Stellen Sie uns die drei Fragen – wir antworten garantiert innerhalb von 5 Minuten.
       </p>
 
       <div class="faq-section-header">
@@ -3411,7 +3411,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Wenn Sie selbst testen wollen, nutzen Sie unseren <a href="/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Wenn Sie direkt kaufen möchten, finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
+        Wenn Sie selbst testen wollen, nutzen Sie unseren <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Wenn Sie direkt kaufen möchten, finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
       </p>
 
       <p>
@@ -3573,7 +3573,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Wenn Sie den Anbieter selbst testen wollen, geht es hier zum <a href="/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Ohne Kreditkarte, ohne Verpflichtung.
+        Wenn Sie den Anbieter selbst testen wollen, geht es hier zum <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Ohne Kreditkarte, ohne Verpflichtung.
       </p>
 
       <h3>Platz 2: GermanStream TV – 8,4/10</h3>
@@ -3708,7 +3708,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Wenn Sie selbst überzeugt werden wollen, nutzen Sie unseren <a href="/kostenlos-testen/" class="internal-link">kostenlosen Test</a>. Wenn Sie direkt kaufen möchten, finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
+        Wenn Sie selbst überzeugt werden wollen, nutzen Sie unseren <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen Test</a>. Wenn Sie direkt kaufen möchten, finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
       </p>
 
       <h2>Die roten Flaggen – wann Sie sofort weglaufen sollten</h2>
@@ -3738,7 +3738,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Wenn Sie diesen Test bei uns machen möchten, geht es hier direkt zum <a href="/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Stellen Sie uns die drei Fragen – wir antworten garantiert innerhalb von 5 Minuten.
+        Wenn Sie diesen Test bei uns machen möchten, geht es hier direkt zum <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Stellen Sie uns die drei Fragen – wir antworten garantiert innerhalb von 5 Minuten.
       </p>
 
       <div class="faq-section-header">
@@ -3761,7 +3761,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        In meinem sechsmonatigen Test hat ${CONSTANTS.BRAND_NAME} diese Prüfung mit Bravour bestanden. Wenn Sie selbst testen wollen, nutzen Sie unseren <a href="/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Wenn Sie direkt kaufen möchten, finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
+        In meinem sechsmonatigen Test hat ${CONSTANTS.BRAND_NAME} diese Prüfung mit Bravour bestanden. Wenn Sie selbst testen wollen, nutzen Sie unseren <a href="/de/kostenlos-testen/" class="internal-link">kostenlosen 24-Stunden-Test</a>. Wenn Sie direkt kaufen möchten, finden Sie alle Pakete auf unserer <a href="/de/plans/" class="internal-link">Preisseite</a>.
       </p>
 
       <p>

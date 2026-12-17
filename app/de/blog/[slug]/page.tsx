@@ -330,7 +330,7 @@ export default async function BlogPostPage({ params }: Props) {
         accessMode: ['textual', 'visual'],
         isAccessibleForFree: true,
         copyrightHolder: { '@id': orgId },
-        license: `${SITE_URL}/agb/`,
+        license: `${SITE_URL}/de/agb/`,
       },
 
       // WEBPAGE

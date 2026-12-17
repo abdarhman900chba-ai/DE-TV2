@@ -27,7 +27,7 @@ import {
 // ✅ MATCHES seo.ts — SITE_URL already includes https://
 const SITE_URL = CONSTANTS.SITE_URL;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/bewertungen/`;
+const PAGE_URL = `${SITE_URL}/de/bewertungen/`;
 
 // ✅ SAFE WhatsApp URL builder
 const WHATSAPP_BASE = CONSTANTS.CONTACT.whatsappUrl || 'https://live-support.netlify.app';
@@ -44,7 +44,7 @@ const RECOMMEND_PERCENT = String(REVIEW_STATS?.recommendPercent ?? 98);
 export const metadata = generateSEOMetadata(
   `IPTV Kaufen Bewertungen | Verifiziertes Kundenfeedback 2026`,
   `Lesen Sie ${REVIEW_COUNT}+ verifizierte IPTV Kaufen Bewertungen. Bewertet mit ${RATING_VALUE}/5 für 4K IPTV Streaming, 36.000+ Sender und 24/7 Support.`,
-  '/bewertungen/'
+  '/de/bewertungen/'
 );
 
 // ---------------------------------------------------------------------------
@@ -630,7 +630,7 @@ export default function ReviewsPage() {
                 IPTV Kaufen Pakete Ansehen <ArrowRight className="w-5 h-5" />
               </Link>
               <Link
-                href="/einrichtung/"
+                href="/de/einrichtung/"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#0a0a0c] text-[#FFFFFF] font-black text-sm uppercase tracking-widest hover:scale-105 transition-all border-2 border-[#DD0000]"
               >
                 Einrichtungsanleitung

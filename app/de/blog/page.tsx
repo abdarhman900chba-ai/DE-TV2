@@ -622,7 +622,7 @@ export default function BlogListing() {
                 IPTV Deutschland Pakete Ansehen <ArrowRight className="w-5 h-5" />
               </Link>
               <Link
-                href="/einrichtung/"
+                href="/de/einrichtung/"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#0a0a0c] text-[#FFFFFF] font-black text-sm uppercase tracking-widest hover:scale-105 transition-all border-2 border-[#DD0000]"
               >
                 Einrichtungsanleitung

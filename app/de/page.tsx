@@ -100,7 +100,7 @@ export default function Home() {
               IPTV Jetzt Kaufen
             </Link>
             <Link
-              href="/kostenlos-testen/"
+              href="/de/kostenlos-testen/"
               className="w-full sm:w-auto text-center whitespace-nowrap py-3.5 px-8 rounded-full bg-[#1A1A1E]/80 text-[#f2ebeb] border border-[#FAFAFA]/20 font-black text-sm hover:bg-[#FAFAFA]/10 transition-all hover:scale-105 uppercase tracking-wider flex items-center justify-center gap-2 shrink-0 backdrop-blur-md"
             >
               <PlayCircle className="w-5 h-5 text-[#FFCE00] shrink-0" /> Kostenlos IPTV Testen
@@ -1194,7 +1194,7 @@ export default function Home() {
                   IPTV Kaufen Jetzt
                 </Link>
                 <Link
-                  href="/einrichtung/"
+                  href="/de/einrichtung/"
                   className="w-full sm:w-auto text-center whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-2xl border border-[#DD0000]/30 bg-[#FAFAFA] px-8 py-4 text-xs sm:text-sm font-black uppercase tracking-widest text-[#1A1A1E] hover:bg-[#DD0000]/10 transition-all hover:scale-105 shrink-0 shadow-sm"
                 >
                   <Settings className="h-4 w-4 text-[#DD0000] shrink-0" /> IPTV Anleitung

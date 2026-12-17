@@ -124,7 +124,7 @@ export default function IPTVKaufenPage() {
                 Jetzt IPTV Kaufen
               </Link>
               <Link
-                href="/kostenlos-testen/"
+                href="/de/kostenlos-testen/"
                 className="text-center whitespace-nowrap py-4 px-8 rounded-full bg-white/5 text-white border border-white/20 font-black text-sm hover:bg-white/10 transition-all hover:scale-105 uppercase tracking-wider flex items-center justify-center gap-2 backdrop-blur-md"
               >
                 <PlayCircle className="w-5 h-5 text-[#FFCE00]" />
@@ -676,7 +676,7 @@ export default function IPTVKaufenPage() {
                   Jetzt IPTV Kaufen
                 </Link>
                 <Link
-                  href="/kostenlos-testen/"
+                  href="/de/kostenlos-testen/"
                   className="w-full sm:w-auto text-center whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full bg-white/5 border border-white/20 px-8 py-4 text-xs sm:text-sm font-black uppercase tracking-widest text-white hover:bg-white/10 transition-all hover:scale-105"
                 >
                   <PlayCircle className="w-4 h-4 text-[#FFCE00]" />

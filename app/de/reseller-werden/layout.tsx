@@ -6,7 +6,7 @@ import { CONSTANTS } from '@/lib/seo';
 const SITE_URL = CONSTANTS.SITE_URL;
 const BRAND = CONSTANTS.BRAND_NAME;
 const YEAR = new Date().getFullYear();
-const PAGE_URL = `${SITE_URL}/reseller-werden/`;
+const PAGE_URL = `${SITE_URL}/de/reseller-werden/`;
 
 // ---------------------------------------------------------------------------
 // SEO SAFETY HELPERS — enforce char limits

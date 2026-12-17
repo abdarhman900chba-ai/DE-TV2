@@ -353,7 +353,7 @@ export default function AboutPage() {
                 IPTV Paket Wählen
               </Link>
               <Link
-                href="/einrichtung/"
+                href="/de/einrichtung/"
                 className="w-full sm:w-auto text-center px-8 py-4 rounded-full bg-[#0a0a0c] text-[#FFFFFF] font-black text-sm uppercase tracking-widest border-2 border-[#DD0000] transition-transform hover:scale-105"
               >
                 Einrichtungsanleitung

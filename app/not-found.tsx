@@ -65,7 +65,7 @@ export default function NotFound() {
             </Link>
 
             <Link
-              href="/einrichtung/"
+              href="/de/einrichtung/"
               className="group flex flex-col items-center gap-2 p-4 rounded-2xl bg-[#1A1A1D] border-2 border-white/5 hover:border-[#FFCE00] transition-all duration-300"
             >
               <Film className="w-5 h-5 text-[#FFCE00] group-hover:scale-110 transition-transform" />

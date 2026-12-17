@@ -17,7 +17,7 @@ import {
 
 const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/rueckgabe/`;
+const PAGE_URL = `${SITE_URL}/de/rueckgabe/`;
 
 // ---------------------------------------------------------------------------
 // METADATA
@@ -25,7 +25,7 @@ const PAGE_URL = `${SITE_URL}/rueckgabe/`;
 export const metadata = generateSEOMetadata(
   'Rückgabe & Garantie Policy',
   `Lesen Sie die offiziellen Bedingungen der ${BRAND} 7-Tage-Qualitätsgarantie. Transparente technische Richtlinien und Support-Verfahren für deutsche, österreichische und schweizer Kunden.`,
-  '/rueckgabe/'
+  '/de/rueckgabe/'
 );
 
 // ---------------------------------------------------------------------------
@@ -358,7 +358,7 @@ export default function RefundPolicyPage() {
                 Sofortige Hilfe Erhalten
               </Link>
               <Link
-                href="/einrichtung/"
+                href="/de/einrichtung/"
                 className="w-full sm:w-auto text-center px-8 py-4 rounded-full bg-[#0a0a0c] text-[#FFFFFF] font-black text-xs uppercase tracking-widest border-2 border-[#DD0000] hover:bg-[#DD0000] transition-all"
               >
                 Einrichtungsanleitung

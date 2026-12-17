@@ -17,7 +17,7 @@ import {
 
 const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/agb/`;
+const PAGE_URL = `${SITE_URL}/de/agb/`;
 
 // ---------------------------------------------------------------------------
 // METADATA
@@ -25,7 +25,7 @@ const PAGE_URL = `${SITE_URL}/agb/`;
 export const metadata = generateSEOMetadata(
   'Allgemeine Geschäftsbedingungen',
   `Lesen Sie die ${BRAND} AGB. Klare Vereinbarungen zu Abonnements, unserer Qualitätsgarantie, akzeptabler Nutzung und deutschem Gerichtsstand.`,
-  '/agb/'
+  '/de/agb/'
 );
 
 // ---------------------------------------------------------------------------
@@ -293,7 +293,7 @@ export default function TermsPage() {
             </p>
             <p className="text-[#FFFFFF]/80 text-base font-medium leading-relaxed mb-4">
               Diese Garantie gilt nur für echte Service-Probleme. Sie deckt keine Meinungsänderungen, persönliche Vorlieben, lokale Internetprobleme oder Geräteinkompatibilität auf Ihrer Seite ab. Vollständige Details finden Sie in unserer{' '}
-              <Link href="/rueckgabe/" className="text-[#FFCE00] font-black hover:underline">
+              <Link href="/de/rueckgabe/" className="text-[#FFCE00] font-black hover:underline">
                 Rückgabe & Garantie Policy
               </Link>
               .
