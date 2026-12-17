@@ -1,5 +1,3 @@
-'use client';
-
 // ---------------------------------------------------------------------------
 // Circular SVG Flag Icons — DACH Region (DE, AT, CH, LI)
 // Each flag is clipped into a circle (r=9) for a clean badge look.

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { blogPosts } from '@/lib/blog';
 import { CONSTANTS } from '@/lib/seo';
-import GermanFlag from '../components/GermanFlag';
+import GermanFlag from '@/app/components/GermanFlag';
 import {
   ArrowRight,
   Clock,
@@ -22,7 +22,7 @@ import {
 // ---------------------------------------------------------------------------
 const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/blog`;
+const PAGE_URL = `${SITE_URL}/de/blog/`;
 const POSTS_PER_PAGE = 6;
 
 // ---------------------------------------------------------------------------
@@ -198,7 +198,7 @@ const BlogSchema = () => {
     '@graph': [
       {
         '@type': 'Blog',
-        '@id': `${PAGE_URL}/#blog`,
+        '@id': `${PAGE_URL}#blog`,
         name: `${BRAND} Blog`,
         description: `Setup Anleitungen, Tests und IPTV Deutschland Tipps für Firestick, Smart TV und Mobil-Streaming.`,
         url: PAGE_URL,
@@ -206,10 +206,10 @@ const BlogSchema = () => {
         publisher: { '@id': `${SITE_URL}/#organization` },
         blogPost: blogPosts.map((post) => ({
           '@type': 'BlogPosting',
-          '@id': `${SITE_URL}/blog/${post.slug}/#article`,
+          '@id': `${SITE_URL}/de/blog/${post.slug}/#article`,
           headline: post.title,
           description: post.description || post.excerpt || '',
-          url: `${SITE_URL}/blog/${post.slug}`,
+          url: `${SITE_URL}/de/blog/${post.slug}/`,
           datePublished: post.date,
           dateModified: post.date,
           inLanguage: 'de-DE',
@@ -227,7 +227,7 @@ const BlogSchema = () => {
       },
       {
         '@type': 'CollectionPage',
-        '@id': `${PAGE_URL}/#collection`,
+        '@id': `${PAGE_URL}#collection`,
         url: PAGE_URL,
         name: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
@@ -237,13 +237,13 @@ const BlogSchema = () => {
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}/#breadcrumb`,
+        '@id': `${PAGE_URL}#breadcrumb`,
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Startseite',
-            item: SITE_URL,
+            item: `${SITE_URL}/de/`,
           },
           {
             '@type': 'ListItem',
@@ -277,7 +277,7 @@ function BlogCard({ post, priority = false }: { post: any; priority?: boolean })
 
   return (
     <Link
-      href={`/blog/${post.slug}`}
+      href={`/de/blog/${post.slug}/`}
       className="group relative flex flex-col bg-[#f2ebeb] rounded-3xl overflow-hidden border-2 border-[#DD0000]/20 hover:border-[#DD0000] hover:shadow-[0_20px_50px_rgba(221,0,0,0.2)] hover:-translate-y-2 transition-all duration-500"
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-[#0a0a0c]">
@@ -348,7 +348,7 @@ function FeaturedCard({ post }: { post: any }) {
 
   return (
     <Link
-      href={`/blog/${post.slug}`}
+      href={`/de/blog/${post.slug}/`}
       className="group relative grid grid-cols-1 lg:grid-cols-2 gap-0 bg-[#f2ebeb] rounded-[2rem] overflow-hidden border-2 border-[#DD0000] hover:shadow-[0_25px_60px_rgba(221,0,0,0.25)] transition-all duration-500"
     >
       <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[420px] overflow-hidden bg-[#0a0a0c]">
@@ -616,13 +616,13 @@ export default function BlogListing() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Link
-                href="/preise"
+                href="/de/plans/"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#DD0000] text-[#FFFFFF] font-black text-sm uppercase tracking-widest hover:scale-105 transition-all shadow-lg border border-[#FFCE00]/30"
               >
                 IPTV Deutschland Pakete Ansehen <ArrowRight className="w-5 h-5" />
               </Link>
               <Link
-                href="/einrichtung"
+                href="/einrichtung/"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#0a0a0c] text-[#FFFFFF] font-black text-sm uppercase tracking-widest hover:scale-105 transition-all border-2 border-[#DD0000]"
               >
                 Einrichtungsanleitung

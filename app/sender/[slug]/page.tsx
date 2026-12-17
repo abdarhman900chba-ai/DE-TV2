@@ -8,7 +8,7 @@ import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
-import GermanFlag from '../../components/GermanFlag';
+import GermanFlag from '@/app/components/GermanFlag';
 import {
   Tv,
   ShieldCheck,
@@ -27,7 +27,7 @@ import {
   Baby,
   Star,
 } from 'lucide-react';
-import ShareButtons from '../../components/ShareButtons';
+import ShareButtons from '@/app/components/ShareButtons';
 
 const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 const BRAND = CONSTANTS.BRAND_NAME;
@@ -270,6 +270,9 @@ type Props = { params: Promise<{ slug: string }> };
 // ---------------------------------------------------------------------------
 // STATIC PARAMS
 // ---------------------------------------------------------------------------
+// Unknown slugs get a static 404 without invoking a server function.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getAllCategorySlugs().map((slug) => ({ slug }));
 }
@@ -294,18 +297,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     keywords: category.keywords.join(', '),
     alternates: {
-      canonical: `${SITE_URL}/sender/${category.slug}`,
+      canonical: `${SITE_URL}/sender/${category.slug}/`,
       languages: {
-        'de-DE': `${SITE_URL}/sender/${category.slug}`,
-        'de-AT': `${SITE_URL}/sender/${category.slug}`,
-        'de-CH': `${SITE_URL}/sender/${category.slug}`,
-        'x-default': `${SITE_URL}/sender/${category.slug}`,
+        'de-DE': `${SITE_URL}/sender/${category.slug}/`,
+        'de-AT': `${SITE_URL}/sender/${category.slug}/`,
+        'de-CH': `${SITE_URL}/sender/${category.slug}/`,
+        'x-default': `${SITE_URL}/sender/${category.slug}/`,
       },
     },
     openGraph: {
       title,
       description,
-      url: `${SITE_URL}/sender/${category.slug}`,
+      url: `${SITE_URL}/sender/${category.slug}/`,
       type: 'website',
       locale: 'de_DE',
       siteName: BRAND,
@@ -363,15 +366,15 @@ export default async function ChannelCategoryPage({ params }: Props) {
         '@type': 'BreadcrumbList',
         '@id': `${SITE_URL}/sender/${category.slug}/#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Startseite', item: SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE_URL}/de/` },
           { '@type': 'ListItem', position: 2, name: 'Sender', item: `${SITE_URL}/#sender` },
-          { '@type': 'ListItem', position: 3, name: category.name, item: `${SITE_URL}/sender/${category.slug}` },
+          { '@type': 'ListItem', position: 3, name: category.name, item: `${SITE_URL}/sender/${category.slug}/` },
         ],
       },
       {
         '@type': 'CollectionPage',
         '@id': `${SITE_URL}/sender/${category.slug}/#collection`,
-        url: `${SITE_URL}/sender/${category.slug}`,
+        url: `${SITE_URL}/sender/${category.slug}/`,
         name: `${category.name} | ${BRAND}`,
         description: category.description,
         inLanguage: 'de-DE',
@@ -401,7 +404,7 @@ export default async function ChannelCategoryPage({ params }: Props) {
           highPrice: '99.00',
           offerCount: '9',
           availability: 'https://schema.org/InStock',
-          url: `${SITE_URL}/preise`,
+          url: `${SITE_URL}/de/plans/`,
         },
       },
       {
@@ -441,7 +444,7 @@ export default async function ChannelCategoryPage({ params }: Props) {
 
         <div className="max-w-5xl mx-auto text-center relative z-10">
           <div className="flex items-center justify-center gap-2 mb-6 text-[10px] sm:text-xs font-black uppercase tracking-widest text-[#FFFFFF]/50 flex-wrap">
-            <Link href="/" className="hover:text-[#FFCE00] transition-colors">
+            <Link href="/de/" className="hover:text-[#FFCE00] transition-colors">
               Startseite
             </Link>
             <span>/</span>
@@ -500,7 +503,7 @@ export default async function ChannelCategoryPage({ params }: Props) {
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
             <Link
-              href="/preise"
+              href="/de/plans/"
               className="w-full sm:w-auto text-center px-8 py-4 rounded-full bg-[#DD0000] text-[#FFFFFF] font-black text-sm uppercase tracking-widest hover:bg-[#B00000] transition-transform hover:scale-105 shadow-xl border border-[#FFCE00]/30"
             >
               IPTV Paket Wählen
@@ -678,7 +681,7 @@ export default async function ChannelCategoryPage({ params }: Props) {
           <div className="w-full flex justify-center items-center my-10">
             <ShareButtons
               title={`${category.name} - ${BRAND}`}
-              url={`${SITE_URL}/sender/${category.slug}`}
+              url={`${SITE_URL}/sender/${category.slug}/`}
             />
           </div>
 
@@ -692,7 +695,7 @@ export default async function ChannelCategoryPage({ params }: Props) {
                 .map((cat) => (
                   <Link
                     key={cat.slug}
-                    href={`/sender/${cat.slug}`}
+                    href={`/sender/${cat.slug}/`}
                     className="p-4 bg-white/5 border border-white/10 rounded-xl hover:border-[#DD0000] hover:bg-white/10 transition-all text-center group"
                   >
                     <span className="text-xs sm:text-sm font-black uppercase text-[#FFFFFF] group-hover:text-[#FFCE00] transition-colors block">
@@ -708,7 +711,7 @@ export default async function ChannelCategoryPage({ params }: Props) {
 
           <div className="mt-12 text-center">
             <Link
-              href="/"
+              href="/de/"
               className="inline-flex items-center gap-2 text-[#FFCE00] hover:text-[#FFFFFF] transition-colors font-black text-xs uppercase tracking-widest"
             >
               <ArrowLeft className="w-4 h-4" /> Zurück zur Startseite

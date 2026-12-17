@@ -13,55 +13,55 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // -------------------------------------------------------------------------
   const corePages: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}`,
+      url: `${baseUrl}/de/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/preise`,
+      url: `${baseUrl}/de/plans/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.95,
     },
     {
-      url: `${baseUrl}/einrichtung`,
+      url: `${baseUrl}/einrichtung/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/reseller-werden`,
+      url: `${baseUrl}/reseller-werden/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.95,
     },
     {
-      url: `${baseUrl}/bewertungen`,
+      url: `${baseUrl}/bewertungen/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
-      url: `${baseUrl}/faq`,
+      url: `${baseUrl}/de/faq/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
-      url: `${baseUrl}/blog`,
+      url: `${baseUrl}/de/blog/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/support`,
+      url: `${baseUrl}/de/contact/`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/ueber-uns`,
+      url: `${baseUrl}/de/about/`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.6,
@@ -73,46 +73,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // -------------------------------------------------------------------------
   const brandPages: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}/smartone-iptv`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/kostenlos-testen`,
+      url: `${baseUrl}/kostenlos-testen/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/iptv-tv`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/anbieter-iptv`,
+      url: `${baseUrl}/anbieter-iptv/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.95,
     },
     {
-      url: `${baseUrl}/iptv-kaufen`,
+      url: `${baseUrl}/iptv-kaufen/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.95,
-    },
-  ];
-
-  // -------------------------------------------------------------------------
-  // 3. CHANNELS INDEX (listing of all categories)
-  // -------------------------------------------------------------------------
-  const channelsIndex: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/sender`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.9,
     },
   ];
 
@@ -121,25 +97,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // -------------------------------------------------------------------------
   const legalPages: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}/agb`,
+      url: `${baseUrl}/de/impressum/`,
       lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
-      url: `${baseUrl}/datenschutz`,
+      url: `${baseUrl}/agb/`,
       lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
-      url: `${baseUrl}/rueckgabe`,
+      url: `${baseUrl}/de/datenschutz/`,
       lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
-      url: `${baseUrl}/dmca`,
+      url: `${baseUrl}/rueckgabe/`,
       lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.3,
@@ -150,7 +126,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 5. DYNAMIC CHANNEL CATEGORIES
   // -------------------------------------------------------------------------
   const channelPages: MetadataRoute.Sitemap = channelsData.map((category) => ({
-    url: `${baseUrl}/sender/${category.slug}`,
+    url: `${baseUrl}/sender/${category.slug}/`,
     lastModified: now,
     changeFrequency: 'weekly',
     priority: 0.85,
@@ -160,7 +136,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 6. DYNAMIC BLOG POSTS
   // -------------------------------------------------------------------------
   const blogPostPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
+    url: `${baseUrl}/de/blog/${post.slug}/`,
     lastModified: new Date(post.date),
     changeFrequency: 'monthly',
     priority: 0.7,
@@ -172,7 +148,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...corePages,
     ...brandPages,
-    ...channelsIndex,
     ...channelPages,
     ...blogPostPages,
     ...legalPages,

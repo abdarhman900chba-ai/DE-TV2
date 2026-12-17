@@ -1,6 +1,5 @@
-'use client';
-
 import Link from 'next/link';
+import Image from 'next/image';
 import { CONSTANTS } from '@/lib/seo';
 import { Home, ArrowLeft, Search, Tv, Film } from 'lucide-react';
 
@@ -10,13 +9,12 @@ export default function NotFound() {
 
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
-        <img
+        <Image
           src="/img/error-404.webp"
           alt={`${CONSTANTS.BRAND_NAME} - Seite nicht gefunden beim IPTV Kaufen Service`}
-          className="w-full h-full object-cover opacity-95 brightness-50"
-          onError={(e) => {
-            (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1920&auto=format";
-          }}
+          fill
+          sizes="100vw"
+          className="object-cover opacity-95 brightness-50"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0c]/90 via-[#0a0a0c]/70 to-[#0a0a0c]/90" />
       </div>
@@ -51,7 +49,7 @@ export default function NotFound() {
           {/* Quick Links Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto mb-12">
             <Link
-              href="/"
+              href="/de/"
               className="group flex flex-col items-center gap-2 p-4 rounded-2xl bg-[#1A1A1D] border-2 border-white/5 hover:border-[#FFCE00] transition-all duration-300"
             >
               <Home className="w-5 h-5 text-[#FFCE00] group-hover:scale-110 transition-transform" />
@@ -59,7 +57,7 @@ export default function NotFound() {
             </Link>
 
             <Link
-              href="/preise"
+              href="/de/plans/"
               className="group flex flex-col items-center gap-2 p-4 rounded-2xl bg-[#1A1A1D] border-2 border-white/5 hover:border-[#FFCE00] transition-all duration-300"
             >
               <Tv className="w-5 h-5 text-[#FFCE00] group-hover:scale-110 transition-transform" />
@@ -67,7 +65,7 @@ export default function NotFound() {
             </Link>
 
             <Link
-              href="/einrichtung"
+              href="/einrichtung/"
               className="group flex flex-col items-center gap-2 p-4 rounded-2xl bg-[#1A1A1D] border-2 border-white/5 hover:border-[#FFCE00] transition-all duration-300"
             >
               <Film className="w-5 h-5 text-[#FFCE00] group-hover:scale-110 transition-transform" />
@@ -75,7 +73,7 @@ export default function NotFound() {
             </Link>
 
             <Link
-              href="/blog"
+              href="/de/blog/"
               className="group flex flex-col items-center gap-2 p-4 rounded-2xl bg-[#1A1A1D] border-2 border-white/5 hover:border-[#FFCE00] transition-all duration-300"
             >
               <Search className="w-5 h-5 text-[#FFCE00] group-hover:scale-110 transition-transform" />
@@ -86,7 +84,7 @@ export default function NotFound() {
           {/* Main Action Control Elements */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full max-w-md mx-auto">
             <Link
-              href="/"
+              href="/de/"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#DD0000] text-[#FFFFFF] font-black uppercase tracking-widest text-sm transition-transform hover:scale-105 shrink-0 shadow-2xl border-2 border-[#FFCE00]"
             >
               <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -94,7 +92,7 @@ export default function NotFound() {
             </Link>
 
             <Link
-              href="/preise"
+              href="/de/plans/"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#f2ebeb] border-2 border-[#DD0000] text-[#DD0000] font-black uppercase tracking-widest text-sm transition-transform hover:scale-105 shrink-0 shadow-2xl"
             >
               IPTV Kaufen Pakete Ansehen

@@ -13,7 +13,7 @@ const clampDescription = (s: string, max = 160): string =>
 
 const SITE_URL = CONSTANTS.SITE_URL;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/einrichtung`;
+const PAGE_URL = `${SITE_URL}/einrichtung/`;
 
 // ---------------------------------------------------------------------------
 // SEO STRINGS — Locked (Title 50–59, Desc 130–160)
@@ -123,8 +123,8 @@ const SetupPageSchema = () => {
         '@id': `${SITE_URL}/#organization`,
         name: BRAND,
         alternateName: `${BRAND} Streaming`,
-        url: SITE_URL,
-        logo: `${SITE_URL}/img/iptv-logo.webp`,
+        url: `${SITE_URL}/de/`,
+        logo: `${SITE_URL}/img/logo.png`,
         email: CONSTANTS.CONTACT?.email || '',
         telephone: CONSTANTS.CONTACT?.phone || '',
         contactPoint: {
@@ -142,7 +142,7 @@ const SetupPageSchema = () => {
       // HOW TO SCHEMA — German
       {
         '@type': 'HowTo',
-        '@id': `${PAGE_URL}/#howto`,
+        '@id': `${PAGE_URL}#howto`,
         name: `IPTV Kaufen Setup auf jedem Gerät`,
         description: `Komplette Schritt-für-Schritt Installationsanleitung für ${BRAND} auf Firestick, Smart TV, Android, Apple TV und PC oder Mac. Geführtes WhatsApp Setup und ein kostenloser 24-Stunden IPTV Test.`,
         totalTime: 'PT10M',
@@ -187,7 +187,7 @@ const SetupPageSchema = () => {
             position: 1,
             name: 'IPTV Kaufen Paket Wählen',
             text: `Besuchen Sie die Preise Seite und wählen Sie ein ${BRAND} Abonnement. Wählen Sie 3, 6 oder 12 Monate mit 1, 2 oder 3 gleichzeitigen Geräten. Alle Preise in Euro (inkl. MwSt.).`,
-            url: `${SITE_URL}/preise`,
+            url: `${SITE_URL}/de/plans/`,
           },
           {
             '@type': 'HowToStep',
@@ -233,7 +233,7 @@ const SetupPageSchema = () => {
       // FAQ SCHEMA — German
       {
         '@type': 'FAQPage',
-        '@id': `${PAGE_URL}/#faq`,
+        '@id': `${PAGE_URL}#faq`,
         mainEntity: [
           {
             '@type': 'Question',
@@ -305,13 +305,13 @@ const SetupPageSchema = () => {
       // BREADCRUMBS — German
       {
         '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}/#breadcrumb`,
+        '@id': `${PAGE_URL}#breadcrumb`,
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Startseite',
-            item: SITE_URL,
+            item: `${SITE_URL}/de/`,
           },
           {
             '@type': 'ListItem',

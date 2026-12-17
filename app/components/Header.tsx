@@ -37,19 +37,21 @@ export default function Header() {
   }, [isOpen]);
 
   // Close mobile navigation drawer on route transition
-  useEffect(() => {
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
     setIsOpen(false);
-  }, [pathname]);
+  }
 
   const navLinks = [
-    { name: 'Startseite', href: '/' },
-    { name: 'Preise', href: '/preise' },
-    { name: 'Einrichtung', href: '/einrichtung' },
-    { name: 'Blog', href: '/blog' },
+    { name: 'Startseite', href: '/de/' },
+    { name: 'Preise', href: '/de/plans/' },
+    { name: 'Einrichtung', href: '/einrichtung/' },
+    { name: 'Blog', href: '/de/blog/' },
   ];
 
   const isActive = (href: string) => {
-    if (href === '/') {
+    if (href === '/de/') {
       return pathname === href;
     }
     return pathname.startsWith(href);
@@ -69,7 +71,7 @@ export default function Header() {
 
             {/* Brand Logo */}
             <div className="flex items-center">
-              <Link href="/" className="flex items-center group" aria-label={`${CONSTANTS.BRAND_NAME} Startseite`}>
+              <Link href="/de/" className="flex items-center group" aria-label={`${CONSTANTS.BRAND_NAME} Startseite`}>
                 <div className="h-17 flex items-center group-hover:scale-105 transition-transform duration-200">
                   <Image
                     src="/img/banner-logo.png"
@@ -109,7 +111,7 @@ export default function Header() {
             {/* Desktop CTA Button */}
             <div className="hidden lg:flex items-center">
               <Link
-                href="/preise"
+                href="/de/plans/"
                 className="px-6 py-2.5 rounded-full border-2 border-[#DD0000] bg-[#FFCE00] text-[#8C0000] font-black tracking-widest uppercase text-xs xl:text-sm hover:bg-[#DD0000] hover:text-white hover:border-[#DD0000] transition-all duration-200 shadow-md active:scale-95 hover:scale-105"
               >
                 IPTV Kaufen
@@ -158,7 +160,7 @@ export default function Header() {
 
           <div className="w-full pt-4">
             <Link
-              href="/preise"
+              href="/de/plans/"
               onClick={() => setIsOpen(false)}
               className="block w-full text-center py-4 rounded-2xl bg-[#FFCE00] text-[#8C0000] border-2 border-[#DD0000] font-black text-lg tracking-widest uppercase shadow-xl transition-all duration-200 hover:bg-[#DD0000] hover:text-white active:scale-95"
             >

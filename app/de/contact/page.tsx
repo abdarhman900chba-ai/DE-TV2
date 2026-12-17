@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { FadeIn, FadeInStagger, FadeInItem } from '../components/AnimatedSection';
+import { FadeIn, FadeInStagger, FadeInItem } from '@/app/components/AnimatedSection';
 import { CONSTANTS } from '@/lib/seo';
-import GermanFlag from '../components/GermanFlag';
+import GermanFlag from '@/app/components/GermanFlag';
 import {
   Mail,
   User,
@@ -25,7 +25,7 @@ import Link from 'next/link';
 
 const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/support`;
+const PAGE_URL = `${SITE_URL}/de/contact/`;
 
 // ---------------------------------------------------------------------------
 // TOAST
@@ -190,7 +190,7 @@ export default function SupportPage() {
     '@graph': [
       {
         '@type': 'ContactPage',
-        '@id': `${PAGE_URL}/#contact`,
+        '@id': `${PAGE_URL}#contact`,
         url: PAGE_URL,
         name: `${BRAND} Support`,
         description: `Kontaktieren Sie ${BRAND} für 24/7 Kundensupport. WhatsApp, E-Mail und Live-Chat Hilfe für IPTV Kaufen Abonnements, Setup und Abrechnung.`,
@@ -199,15 +199,15 @@ export default function SupportPage() {
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}/#breadcrumb`,
+        '@id': `${PAGE_URL}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Startseite', item: SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE_URL}/de/` },
           { '@type': 'ListItem', position: 2, name: 'Support', item: PAGE_URL },
         ],
       },
       {
         '@type': 'FAQPage',
-        '@id': `${PAGE_URL}/#faq`,
+        '@id': `${PAGE_URL}#faq`,
         mainEntity: [
           {
             '@type': 'Question',
@@ -653,7 +653,7 @@ export default function SupportPage() {
 
         <FadeIn className="text-center mt-12">
           <Link
-            href="/faq"
+            href="/de/faq/"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#DD0000] text-[#FFFFFF] font-black text-sm uppercase tracking-widest hover:scale-105 transition-all shadow-lg border border-[#FFCE00]/30"
           >
             Alle FAQ Ansehen

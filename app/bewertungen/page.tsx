@@ -5,7 +5,7 @@ import {
   REVIEW_STATS,
   REVIEW_FAQS,
 } from '@/lib/reviews';
-import GermanFlag from '../components/GermanFlag';
+import GermanFlag from '@/app/components/GermanFlag';
 import {
   Star,
   ShieldCheck,
@@ -27,7 +27,7 @@ import {
 // ✅ MATCHES seo.ts — SITE_URL already includes https://
 const SITE_URL = CONSTANTS.SITE_URL;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/bewertungen`;
+const PAGE_URL = `${SITE_URL}/bewertungen/`;
 
 // ✅ SAFE WhatsApp URL builder
 const WHATSAPP_BASE = CONSTANTS.CONTACT.whatsappUrl || 'https://live-support.netlify.app';
@@ -44,7 +44,7 @@ const RECOMMEND_PERCENT = String(REVIEW_STATS?.recommendPercent ?? 98);
 export const metadata = generateSEOMetadata(
   `IPTV Kaufen Bewertungen | Verifiziertes Kundenfeedback 2026`,
   `Lesen Sie ${REVIEW_COUNT}+ verifizierte IPTV Kaufen Bewertungen. Bewertet mit ${RATING_VALUE}/5 für 4K IPTV Streaming, 36.000+ Sender und 24/7 Support.`,
-  '/bewertungen'
+  '/bewertungen/'
 );
 
 // ---------------------------------------------------------------------------
@@ -135,12 +135,12 @@ const ReviewsPageSchema = () => {
         '@id': orgId,
         name: BRAND,
         alternateName: `${BRAND} Streaming`,
-        url: SITE_URL,
+        url: `${SITE_URL}/de/`,
         logo: {
           '@type': 'ImageObject',
           '@id': `${SITE_URL}/#logo`,
-          url: `${SITE_URL}/img/iptv-logo.webp`,
-          contentUrl: `${SITE_URL}/img/iptv-logo.webp`,
+          url: `${SITE_URL}/img/logo.png`,
+          contentUrl: `${SITE_URL}/img/logo.png`,
           width: 512,
           height: 512,
           caption: `${BRAND} Logo`,
@@ -155,7 +155,7 @@ const ReviewsPageSchema = () => {
       {
         '@type': 'WebSite',
         '@id': websiteId,
-        url: SITE_URL,
+        url: `${SITE_URL}/de/`,
         name: BRAND,
         inLanguage: 'de-DE',
         publisher: { '@id': orgId },
@@ -164,14 +164,14 @@ const ReviewsPageSchema = () => {
       // WebPage
       {
         '@type': 'WebPage',
-        '@id': `${PAGE_URL}/#webpage`,
+        '@id': `${PAGE_URL}#webpage`,
         url: PAGE_URL,
         name: `${BRAND} Bewertungen & Kundenstimmen`,
         description: `Verifizierte Bewertungen von deutschsprachigen ${BRAND} Kunden.`,
         inLanguage: 'de-DE',
         isPartOf: { '@id': websiteId },
         about: { '@id': orgId },
-        breadcrumb: { '@id': `${PAGE_URL}/#breadcrumb` },
+        breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
       },
 
       // Single Product node
@@ -200,7 +200,7 @@ const ReviewsPageSchema = () => {
       // Reviews list
       ...reviews.map((rev, index) => ({
         '@type': 'Review',
-        '@id': `${PAGE_URL}/#review-${index + 1}`,
+        '@id': `${PAGE_URL}#review-${index + 1}`,
         reviewRating: {
           '@type': 'Rating',
           ratingValue: String(rev.rating),
@@ -220,9 +220,9 @@ const ReviewsPageSchema = () => {
       // Breadcrumb
       {
         '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}/#breadcrumb`,
+        '@id': `${PAGE_URL}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Startseite', item: SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE_URL}/de/` },
           { '@type': 'ListItem', position: 2, name: 'Bewertungen', item: PAGE_URL },
         ],
       },
@@ -230,7 +230,7 @@ const ReviewsPageSchema = () => {
       // FAQ
       {
         '@type': 'FAQPage',
-        '@id': `${PAGE_URL}/#faq`,
+        '@id': `${PAGE_URL}#faq`,
         mainEntity: REVIEW_FAQS.map((faq) => ({
           '@type': 'Question',
           name: faq.q,
@@ -578,7 +578,7 @@ export default function ReviewsPage() {
                   Kostenlos IPTV Testen
                 </a>
                 <Link
-                  href="/preise"
+                  href="/de/plans/"
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#FFCE00] text-[#8C0000] font-black text-sm uppercase tracking-widest hover:scale-105 transition-all shadow-xl"
                 >
                   IPTV Pakete Ansehen <ArrowRight className="w-5 h-5" />
@@ -624,13 +624,13 @@ export default function ReviewsPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Link
-                href="/preise"
+                href="/de/plans/"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#DD0000] text-[#FFFFFF] font-black text-sm uppercase tracking-widest hover:scale-105 transition-all shadow-lg border border-[#FFCE00]"
               >
                 IPTV Kaufen Pakete Ansehen <ArrowRight className="w-5 h-5" />
               </Link>
               <Link
-                href="/einrichtung"
+                href="/einrichtung/"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#0a0a0c] text-[#FFFFFF] font-black text-sm uppercase tracking-widest hover:scale-105 transition-all border-2 border-[#DD0000]"
               >
                 Einrichtungsanleitung

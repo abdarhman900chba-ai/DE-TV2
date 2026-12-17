@@ -14,3 +14,95 @@
 .animate-fadeIn {
   animation: fadeIn 0.3s ease-out;
 }
+
+/* ---------- Scroll reveal (see AnimatedSection.tsx) ---------- */
+@keyframes revealUp { from { opacity: 0; transform: translateY(30px); } }
+.reveal[data-reveal='pending'] { opacity: 0; }
+.reveal[data-reveal='in'] {
+  animation: revealUp var(--reveal-duration, 0.7s) cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--reveal-delay, 0s) backwards;
+}
+.reveal-item { --reveal-duration: 0.6s; }
+.reveal-stagger > .reveal:nth-child(2) { --reveal-delay: 0.15s; }
+.reveal-stagger > .reveal:nth-child(3) { --reveal-delay: 0.3s; }
+.reveal-stagger > .reveal:nth-child(4) { --reveal-delay: 0.45s; }
+.reveal-stagger > .reveal:nth-child(5) { --reveal-delay: 0.6s; }
+.reveal-stagger > .reveal:nth-child(6) { --reveal-delay: 0.75s; }
+.reveal-stagger > .reveal:nth-child(7) { --reveal-delay: 0.9s; }
+.reveal-stagger > .reveal:nth-child(n+8) { --reveal-delay: 1.05s; }
+/* Above the fold: plays on first paint, without waiting for JavaScript. */
+.animate-hero { animation: revealUp 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) backwards; }
+@media (scripting: none) { .reveal[data-reveal='pending'] { opacity: 1; } }
+
+/* ---------- Setup page steps ---------- */
+@keyframes stepPop { from { transform: scale(0); } }
+.animate-step-pop { animation: stepPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+@keyframes tipIn { from { opacity: 0; transform: translateY(10px); } }
+.animate-tip { animation: tipIn 0.4s ease-out 0.2s backwards; }
+
+/* ---------- Endless sliders ---------- */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee var(--marquee-duration, 30s) linear infinite; }
+.marquee-reverse { animation-direction: reverse; }
+
+/* ---------- Price change ---------- */
+@keyframes priceIn { from { opacity: 0; transform: translateY(-25px) scale(0.7); } }
+@keyframes priceOut { to { opacity: 0; transform: translateY(25px) scale(0.7); } }
+.animate-price-in { animation: priceIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.animate-price-out { animation: priceOut 0.2s ease-in forwards; }
+
+/* ---------- Route loading bar ---------- */
+@keyframes loadingShimmer {
+  0% { transform: translateX(-100%) scaleX(0.6); opacity: 0.6; }
+  50% { transform: translateX(0) scaleX(1); opacity: 1; }
+  100% { transform: translateX(100%) scaleX(0.6); opacity: 0.6; }
+}
+
+/* ---------- Floating chat ---------- */
+body.mobile-menu-open .whatsapp-element { display: none !important; }
+@keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(0.95); } }
+.animate-fade-in { animation: popIn 0.3s ease-out; }
+.animate-message-in { animation: popIn 0.2s ease-out; }
+
+/* ---------- New Year decoration (see NewYearCelebration.tsx) ---------- */
+.ny-layer { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
+.ny-firework {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow:
+    64px 0 0 0 currentColor, 38px 22px 0 0 currentColor, 32px 55px 0 0 currentColor,
+    0 44px 0 0 currentColor, -32px 55px 0 0 currentColor, -38px 22px 0 0 currentColor,
+    -64px 0 0 0 currentColor, -38px -22px 0 0 currentColor, -32px -55px 0 0 currentColor,
+    0 -44px 0 0 currentColor, 32px -55px 0 0 currentColor, 38px -22px 0 0 currentColor;
+  animation: nyBurst 6s ease-out 4 both;
+}
+@keyframes nyBurst {
+  0%, 60% { opacity: 0; transform: scale(0.05); }
+  64% { opacity: 0.9; }
+  85% { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 0; transform: translateY(14px) scale(1.08); }
+}
+.ny-sparkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #ffce00;
+  opacity: 0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: nyTwinkle 4s ease-in-out infinite;
+}
+@keyframes nyTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 0.75; transform: scale(1) rotate(45deg); }
+}
+@media (max-width: 640px) {
+  .ny-firework { scale: 0.6; }
+  .ny-firework:nth-of-type(n+3), .ny-sparkle:nth-of-type(even) { display: none; }
+}
+
+/* Only the seasonal decoration is switched off: the site's own animations behave as they always have. */
+@media (prefers-reduced-motion: reduce) {
+  .ny-layer { display: none; }
+}

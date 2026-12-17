@@ -3,46 +3,27 @@
 import { useEffect, useState, Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 
-function LoaderContent() {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
+// Remounted on every route change (see `key` below), which hides the bar again.
+function LoaderBar() {
   const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    // Finish loading animation whenever the route or search params change
-    setLoading(false);
-  }, [pathname, searchParams]);
 
   useEffect(() => {
     // Intercept internal link clicks to trigger top loading bar
     const handleAnchorClick = (event: MouseEvent) => {
       // Ignore modified clicks (Ctrl, Cmd, Shift, Alt or middle click)
-      if (
-        event.defaultPrevented ||
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey
-      ) {
+      // `defaultPrevented` covers next/link navigations, which keeps the bar off them as before.
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
         return;
       }
 
       const target = (event.target as HTMLElement).closest('a');
-      if (!target) return;
+      if (!target || target.target === '_blank' || target.hasAttribute('download')) return;
 
-      const href = target.getAttribute('href');
-      const targetAttr = target.getAttribute('target');
-      const downloadAttr = target.getAttribute('download');
-
-      // Only trigger for internal navigations (not external, hash links, downloads, or target="_blank")
+      const url = new URL(target.href, window.location.href);
+      // Only real navigations within this site (not external or same-page hash links)
       if (
-        href &&
-        href.startsWith('/') &&
-        !href.startsWith('/#') &&
-        targetAttr !== '_blank' &&
-        downloadAttr === null &&
-        href !== pathname
+        url.origin === window.location.origin &&
+        (url.pathname !== window.location.pathname || url.search !== window.location.search)
       ) {
         setLoading(true);
       }
@@ -50,7 +31,7 @@ function LoaderContent() {
 
     document.addEventListener('click', handleAnchorClick);
     return () => document.removeEventListener('click', handleAnchorClick);
-  }, [pathname]);
+  }, []);
 
   if (!loading) return null;
 
@@ -61,26 +42,14 @@ function LoaderContent() {
         {/* Sliding shimmer gradient — IPTV Kaufen brand colors (Red + Gold) */}
         <div className="h-full w-full bg-gradient-to-r from-[#DD0000] via-[#FFCE00] to-[#DD0000] origin-left animate-[loadingShimmer_1.4s_ease-in-out_infinite]" />
       </div>
-
-      {/* Inline keyframes for shimmer — no tailwind config change needed */}
-      <style jsx>{`
-        @keyframes loadingShimmer {
-          0% {
-            transform: translateX(-100%) scaleX(0.6);
-            opacity: 0.6;
-          }
-          50% {
-            transform: translateX(0%) scaleX(1);
-            opacity: 1;
-          }
-          100% {
-            transform: translateX(100%) scaleX(0.6);
-            opacity: 0.6;
-          }
-        }
-      `}</style>
     </div>
   );
+}
+
+function LoaderContent() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  return <LoaderBar key={`${pathname}?${searchParams}`} />;
 }
 
 export default function RouteLoader() {

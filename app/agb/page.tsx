@@ -1,6 +1,6 @@
 import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
 import Link from 'next/link';
-import GermanFlag from '../components/GermanFlag';
+import GermanFlag from '@/app/components/GermanFlag';
 import {
   FileText,
   AlertCircle,
@@ -17,7 +17,7 @@ import {
 
 const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/agb`;
+const PAGE_URL = `${SITE_URL}/agb/`;
 
 // ---------------------------------------------------------------------------
 // METADATA
@@ -25,7 +25,7 @@ const PAGE_URL = `${SITE_URL}/agb`;
 export const metadata = generateSEOMetadata(
   'Allgemeine Geschäftsbedingungen',
   `Lesen Sie die ${BRAND} AGB. Klare Vereinbarungen zu Abonnements, unserer Qualitätsgarantie, akzeptabler Nutzung und deutschem Gerichtsstand.`,
-  '/agb'
+  '/agb/'
 );
 
 // ---------------------------------------------------------------------------
@@ -37,7 +37,7 @@ const TermsSchema = () => {
     '@graph': [
       {
         '@type': 'WebPage',
-        '@id': `${PAGE_URL}/#webpage`,
+        '@id': `${PAGE_URL}#webpage`,
         url: PAGE_URL,
         name: `Allgemeine Geschäftsbedingungen | ${BRAND}`,
         description: `${BRAND} AGB. Klare Vereinbarungen zu Abonnements, Qualitätsgarantie, akzeptabler Nutzung und deutschem Gerichtsstand.`,
@@ -47,9 +47,9 @@ const TermsSchema = () => {
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}/#breadcrumb`,
+        '@id': `${PAGE_URL}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Startseite', item: SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE_URL}/de/` },
           { '@type': 'ListItem', position: 2, name: 'Allgemeine Geschäftsbedingungen', item: PAGE_URL },
         ],
       },
@@ -293,7 +293,7 @@ export default function TermsPage() {
             </p>
             <p className="text-[#FFFFFF]/80 text-base font-medium leading-relaxed mb-4">
               Diese Garantie gilt nur für echte Service-Probleme. Sie deckt keine Meinungsänderungen, persönliche Vorlieben, lokale Internetprobleme oder Geräteinkompatibilität auf Ihrer Seite ab. Vollständige Details finden Sie in unserer{' '}
-              <Link href="/rueckgabe" className="text-[#FFCE00] font-black hover:underline">
+              <Link href="/rueckgabe/" className="text-[#FFCE00] font-black hover:underline">
                 Rückgabe & Garantie Policy
               </Link>
               .
@@ -391,7 +391,7 @@ export default function TermsPage() {
             </div>
             <p className="text-[#FFFFFF]/80 text-base font-medium leading-relaxed">
               Für allgemeinen Kundensupport nutzen Sie bitte unser 24/7{' '}
-              <Link href="/support" className="text-[#FFCE00] font-black hover:underline">
+              <Link href="/de/contact/" className="text-[#FFCE00] font-black hover:underline">
                 WhatsApp Support Team
               </Link>
               .
@@ -402,7 +402,7 @@ export default function TermsPage() {
         {/* Back link */}
         <div className="mt-16 pt-8 border-t border-white/10 text-center">
           <Link
-            href="/"
+            href="/de/"
             className="inline-flex items-center gap-2 text-[#FFCE00] hover:text-[#FFFFFF] transition-colors font-black text-xs uppercase tracking-widest"
           >
             ← Zurück zur Startseite

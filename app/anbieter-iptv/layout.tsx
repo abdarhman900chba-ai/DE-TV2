@@ -4,7 +4,7 @@ import { CONSTANTS } from '@/lib/seo';
 
 const SITE_URL = CONSTANTS.SITE_URL;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/anbieter-iptv`;
+const PAGE_URL = `${SITE_URL}/anbieter-iptv/`;
 
 const clampTitle = (s: string, max = 60): string =>
   s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
@@ -103,8 +103,8 @@ const AnbieterIPTVSchema = () => {
         '@id': `${SITE_URL}/#organization`,
         name: BRAND,
         alternateName: `${BRAND} Streaming`,
-        url: SITE_URL,
-        logo: `${SITE_URL}/img/iptv-logo.webp`,
+        url: `${SITE_URL}/de/`,
+        logo: `${SITE_URL}/img/logo.png`,
         image: `${SITE_URL}/img/structer.webp`,
         description: `${BRAND} ist ein vertrauenswürdiger Anbieter IPTV für Deutschland, Österreich und die Schweiz mit 36.000 Live TVs und 120.000 Filmen und Serien in 4K IPTV Ultra HD.`,
         contactPoint: {
@@ -125,7 +125,7 @@ const AnbieterIPTVSchema = () => {
       {
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#website`,
-        url: SITE_URL,
+        url: `${SITE_URL}/de/`,
         name: BRAND,
         alternateName: `${BRAND} - Besten Anbieter IPTV Deutschland`,
         publisher: { '@id': `${SITE_URL}/#organization` },
@@ -133,26 +133,26 @@ const AnbieterIPTVSchema = () => {
       },
       {
         '@type': 'WebPage',
-        '@id': `${PAGE_URL}/#webpage`,
+        '@id': `${PAGE_URL}#webpage`,
         url: PAGE_URL,
         name: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
         inLanguage: 'de-DE',
         isPartOf: { '@id': `${SITE_URL}/#website` },
-        about: { '@id': `${PAGE_URL}/#product` },
-        breadcrumb: { '@id': `${PAGE_URL}/#breadcrumb` },
+        about: { '@id': `${PAGE_URL}#product` },
+        breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}/#breadcrumb`,
+        '@id': `${PAGE_URL}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Startseite', item: SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE_URL}/de/` },
           { '@type': 'ListItem', position: 2, name: 'Anbieter IPTV', item: PAGE_URL },
         ],
       },
       {
         '@type': 'Product',
-        '@id': `${PAGE_URL}/#product`,
+        '@id': `${PAGE_URL}#product`,
         name: 'Anbieter IPTV Deutschland – IPTV Abonnement',
         sku: 'ANBIETER-IPTV-DE',
         category: 'Streaming Service',
@@ -167,20 +167,20 @@ const AnbieterIPTVSchema = () => {
           worstRating: '1',
         },
         offers: [
-          { '@type': 'Offer', name: '1 Gerät - 3 Monate', priceCurrency: 'EUR', price: '39.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/preise`, description: 'Anbieter IPTV Test – 3-Monats-Paket auf 1 Gerät mit 36.000 Live TVs.' },
-          { '@type': 'Offer', name: '1 Gerät - 6 Monate', priceCurrency: 'EUR', price: '49.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/preise`, description: 'Anbieter IPTV Test – 6-Monats-Paket auf 1 Gerät mit 36.000 Live TVs.' },
-          { '@type': 'Offer', name: '1 Gerät - 12 Monate', priceCurrency: 'EUR', price: '69.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/preise`, description: 'Anbieter IPTV Test – 12-Monats-Paket auf 1 Gerät mit 36.000 Live TVs.' },
-          { '@type': 'Offer', name: '2 Geräte - 3 Monate', priceCurrency: 'EUR', price: '45.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/preise`, description: 'Anbieter IPTV Test – 3-Monats-Paket auf 2 Geräten mit 36.000 Live TVs.' },
-          { '@type': 'Offer', name: '2 Geräte - 6 Monate', priceCurrency: 'EUR', price: '60.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/preise`, description: 'Anbieter IPTV Test – 6-Monats-Paket auf 2 Geräten mit 36.000 Live TVs.' },
-          { '@type': 'Offer', name: '2 Geräte - 12 Monate', priceCurrency: 'EUR', price: '85.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/preise`, description: 'Anbieter IPTV Test – 12-Monats-Paket auf 2 Geräten mit 36.000 Live TVs.' },
-          { '@type': 'Offer', name: '3 Geräte - 3 Monate', priceCurrency: 'EUR', price: '65.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/preise`, description: 'Anbieter IPTV Test – 3-Monats-Paket auf 3 Geräten mit 36.000 Live TVs.' },
-          { '@type': 'Offer', name: '3 Geräte - 6 Monate', priceCurrency: 'EUR', price: '75.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/preise`, description: 'Anbieter IPTV Test – 6-Monats-Paket auf 3 Geräten mit 36.000 Live TVs.' },
-          { '@type': 'Offer', name: '3 Geräte - 12 Monate', priceCurrency: 'EUR', price: '99.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/preise`, description: 'Anbieter IPTV Test – 12-Monats-Paket auf 3 Geräten mit 36.000 Live TVs.' },
+          { '@type': 'Offer', name: '1 Gerät - 3 Monate', priceCurrency: 'EUR', price: '39.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/de/plans/`, description: 'Anbieter IPTV Test – 3-Monats-Paket auf 1 Gerät mit 36.000 Live TVs.' },
+          { '@type': 'Offer', name: '1 Gerät - 6 Monate', priceCurrency: 'EUR', price: '49.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/de/plans/`, description: 'Anbieter IPTV Test – 6-Monats-Paket auf 1 Gerät mit 36.000 Live TVs.' },
+          { '@type': 'Offer', name: '1 Gerät - 12 Monate', priceCurrency: 'EUR', price: '69.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/de/plans/`, description: 'Anbieter IPTV Test – 12-Monats-Paket auf 1 Gerät mit 36.000 Live TVs.' },
+          { '@type': 'Offer', name: '2 Geräte - 3 Monate', priceCurrency: 'EUR', price: '45.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/de/plans/`, description: 'Anbieter IPTV Test – 3-Monats-Paket auf 2 Geräten mit 36.000 Live TVs.' },
+          { '@type': 'Offer', name: '2 Geräte - 6 Monate', priceCurrency: 'EUR', price: '60.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/de/plans/`, description: 'Anbieter IPTV Test – 6-Monats-Paket auf 2 Geräten mit 36.000 Live TVs.' },
+          { '@type': 'Offer', name: '2 Geräte - 12 Monate', priceCurrency: 'EUR', price: '85.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/de/plans/`, description: 'Anbieter IPTV Test – 12-Monats-Paket auf 2 Geräten mit 36.000 Live TVs.' },
+          { '@type': 'Offer', name: '3 Geräte - 3 Monate', priceCurrency: 'EUR', price: '65.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/de/plans/`, description: 'Anbieter IPTV Test – 3-Monats-Paket auf 3 Geräten mit 36.000 Live TVs.' },
+          { '@type': 'Offer', name: '3 Geräte - 6 Monate', priceCurrency: 'EUR', price: '75.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/de/plans/`, description: 'Anbieter IPTV Test – 6-Monats-Paket auf 3 Geräten mit 36.000 Live TVs.' },
+          { '@type': 'Offer', name: '3 Geräte - 12 Monate', priceCurrency: 'EUR', price: '99.00', priceValidUntil: '2027-12-31', validFrom: currentDate, availability: 'https://schema.org/InStock', url: `${SITE_URL}/de/plans/`, description: 'Anbieter IPTV Test – 12-Monats-Paket auf 3 Geräten mit 36.000 Live TVs.' },
         ],
       },
       {
         '@type': 'FAQPage',
-        '@id': `${PAGE_URL}/#faq`,
+        '@id': `${PAGE_URL}#faq`,
         mainEntity: [
           { '@type': 'Question', name: 'Welcher ist der beste Anbieter IPTV in Deutschland?', acceptedAnswer: { '@type': 'Answer', text: 'Der beste Anbieter IPTV für Sie ist der, der eigene Server betreibt, echte 4K-Bitrate liefert, alle Geräte unterstützt und per WhatsApp in Minuten antwortet. In unserem Test 2026 erreichen wir 9,8/10 Punkten – die höchste Bewertung im Vergleich.' } },
           { '@type': 'Question', name: 'Wie erkenne ich einen seriösen Anbieter IPTV?', acceptedAnswer: { '@type': 'Answer', text: 'Achten Sie auf: eigene Server (nicht Reseller), kostenlosen Test, WhatsApp-Support rund um die Uhr, Zahlung in Euro, keine Vertragslaufzeit und transparente Preise. Fehlt einer dieser Punkte, ist Vorsicht geboten.' } },

@@ -1,8 +1,4 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { useMemo } from 'react';
 
 export default function PartnerSlider() {
   // -------------------------------------------------------------------------
@@ -30,10 +26,7 @@ export default function PartnerSlider() {
   });
 
   // Duplicate for smooth infinite loop
-  const sliderItems = useMemo(() => [...partners, ...partners], [partners]);
-
-  // Total animation travel distance (10 items × 150px = 1500px)
-  const animationDistance = partners.length * 150;
+  const sliderItems = [...partners, ...partners];
 
   return (
     <div className="w-full overflow-hidden relative py-12 bg-[#09090B]">
@@ -47,20 +40,8 @@ export default function PartnerSlider() {
         </p>
       </div>
 
-      <motion.div
-        className="flex gap-12 md:gap-16 items-center w-max"
-        animate={{
-          x: [0, -animationDistance],
-        }}
-        transition={{
-          x: {
-            repeat: Infinity,
-            repeatType: 'loop',
-            duration: 30,
-            ease: 'linear',
-          },
-        }}
-      >
+      {/* Durations keep the original 50px per second on both breakpoints. */}
+      <div className="marquee flex items-center w-max [--marquee-duration:33.6s] md:[--marquee-duration:42.8s]">
         {sliderItems.map((partner, idx) => {
           const isDuplicate = idx >= partners.length;
           const halfLabel = isDuplicate ? 'Wiederholung' : 'Ansicht';
@@ -72,7 +53,7 @@ export default function PartnerSlider() {
           return (
             <div
               key={`${partner.name}-${idx}`}
-              className="flex items-center justify-center min-w-[120px] md:min-w-[150px] opacity-70 hover:opacity-100 transition-all duration-300 grayscale hover:grayscale-0"
+              className="mr-12 md:mr-16 flex items-center justify-center min-w-[120px] md:min-w-[150px] opacity-70 hover:opacity-100 transition-all duration-300 grayscale hover:grayscale-0"
             >
               <div className="relative w-20 h-20 md:w-28 md:h-28">
                 <Image
@@ -88,7 +69,7 @@ export default function PartnerSlider() {
             </div>
           );
         })}
-      </motion.div>
+      </div>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { CONSTANTS } from '@/lib/seo';
 
 const SITE_URL = CONSTANTS.SITE_URL;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/kostenlos-testen`;
+const PAGE_URL = `${SITE_URL}/kostenlos-testen/`;
 
 const clampTitle = (s: string, max = 60): string =>
   s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
@@ -98,8 +98,8 @@ const FreeTrialSchema = () => {
         '@id': `${SITE_URL}/#organization`,
         name: BRAND,
         alternateName: `${BRAND} Streaming`,
-        url: SITE_URL,
-        logo: `${SITE_URL}/img/iptv-logo.webp`,
+        url: `${SITE_URL}/de/`,
+        logo: `${SITE_URL}/img/logo.png`,
         image: `${SITE_URL}/img/structer.webp`,
         description: `${BRAND} ist ein vertrauenswürdiger Anbieter IPTV für Deutschland, Österreich und die Schweiz mit einem kostenlosen 24-Stunden-Test, damit Zuschauer das komplette Senderangebot und die 4K IPTV Bildqualität vor dem Abonnement testen können.`,
         contactPoint: {
@@ -120,7 +120,7 @@ const FreeTrialSchema = () => {
       {
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#website`,
-        url: SITE_URL,
+        url: `${SITE_URL}/de/`,
         name: BRAND,
         alternateName: `${BRAND} - Besten Anbieter IPTV Deutschland`,
         publisher: { '@id': `${SITE_URL}/#organization` },
@@ -128,20 +128,20 @@ const FreeTrialSchema = () => {
       },
       {
         '@type': 'WebPage',
-        '@id': `${PAGE_URL}/#webpage`,
+        '@id': `${PAGE_URL}#webpage`,
         url: PAGE_URL,
         name: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
         inLanguage: 'de-DE',
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': `${SITE_URL}/#organization` },
-        breadcrumb: { '@id': `${PAGE_URL}/#breadcrumb` },
+        breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}/#breadcrumb`,
+        '@id': `${PAGE_URL}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Startseite', item: SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE_URL}/de/` },
           {
             '@type': 'ListItem',
             position: 2,
@@ -152,7 +152,7 @@ const FreeTrialSchema = () => {
       },
       {
         '@type': 'HowTo',
-        '@id': `${PAGE_URL}/#howto`,
+        '@id': `${PAGE_URL}#howto`,
         name: 'So erhalten Sie Ihren kostenlosen IPTV Test',
         description: 'Schritt-für-Schritt-Anleitung zum kostenlosen 24-Stunden IPTV Test per WhatsApp auf jedem Gerät.',
         totalTime: 'PT10M',
@@ -190,7 +190,7 @@ const FreeTrialSchema = () => {
       },
       {
         '@type': 'FAQPage',
-        '@id': `${PAGE_URL}/#faq`,
+        '@id': `${PAGE_URL}#faq`,
         mainEntity: [
           {
             '@type': 'Question',

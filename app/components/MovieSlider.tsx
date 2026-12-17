@@ -1,8 +1,4 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { useState, useMemo } from 'react';
 
 // ---------------------------------------------------------------------------
 // IMAGE COUNTS
@@ -105,13 +101,6 @@ const sports = Array.from({ length: SPORTS_COUNT }).map((_, i) => {
   };
 });
 
-const scrollToPricing = () => {
-  const pricingSection = document.getElementById('pricing-section');
-  if (pricingSection) {
-    pricingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-};
-
 // ---------------------------------------------------------------------------
 // INFINITE SLIDER — every image gets a unique alt (no empties, no duplicates)
 // ---------------------------------------------------------------------------
@@ -123,15 +112,14 @@ const InfiniteSlider = ({
   fadeBgColor = '#FFCE00',
   cardBorderColor = 'rgba(221,0,0,0.3)',
 }: {
-  items: any[];
+  items: { id: string; imagePath: string; alt: string }[];
   direction?: 'left' | 'right';
   speed?: number;
   category: string;
   fadeBgColor?: string;
   cardBorderColor?: string;
 }) => {
-  const [failedImages, setFailedImages] = useState<{ [key: string]: boolean }>({});
-  const infiniteItems = useMemo(() => [...items, ...items], [items]);
+  const infiniteItems = [...items, ...items];
   const duration = (items.length * speed) / 10;
 
   return (
@@ -145,15 +133,13 @@ const InfiniteSlider = ({
         style={{ background: `linear-gradient(to left, ${fadeBgColor}, transparent)` }}
       />
 
-      <motion.div
-        className="flex w-max gap-4 md:gap-6 px-4"
-        animate={{ x: direction === 'left' ? [0, '-50%'] : ['-50%', 0] }}
-        transition={{ repeat: Infinity, repeatType: 'loop', duration, ease: 'linear' }}
+      <div
+        className={`marquee ml-4 flex w-max ${direction === 'right' ? 'marquee-reverse' : ''}`}
+        style={{ '--marquee-duration': `${duration}s` } as React.CSSProperties}
       >
         {infiniteItems.map((item, idx) => {
           const key = `${item.id}-${idx}`;
           const isFirstHalf = idx < items.length;
-          const isPriority = isFirstHalf && idx < 6;
           const positionHint = isFirstHalf
             ? `${idx + 1} von ${items.length}`
             : `${idx - items.length + 1} von ${items.length}`;
@@ -162,42 +148,30 @@ const InfiniteSlider = ({
           const altText = `${item.alt} – ${category} ${positionHint}`;
 
           return (
-            <button
+            <a
               key={key}
-              onClick={scrollToPricing}
+              href="#pricing-section"
               tabIndex={-1}
-              className="flex-shrink-0 w-32 sm:w-40 md:w-48 lg:w-52 block cursor-pointer group text-left bg-transparent border-none p-0 transition-transform duration-300 hover:-translate-y-2"
+              className="mr-4 md:mr-6 flex-shrink-0 w-32 sm:w-40 md:w-48 lg:w-52 block group transition-transform duration-300 hover:-translate-y-2"
             >
               <div
                 className="relative aspect-[2/3] rounded-xl overflow-hidden bg-[#09090B] border shadow-lg group-hover:shadow-2xl transition-all duration-300"
                 style={{ borderColor: cardBorderColor }}
               >
-                {!failedImages[key] ? (
-                  <Image
-                    src={`${item.imagePath}.webp`}
-                    alt={altText}
-                    width={208}
-                    height={312}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="eager"
-                    priority={isPriority}
-                    sizes="(max-width: 640px) 128px, (max-width: 768px) 160px, (max-width: 1024px) 192px, 208px"
-                    onError={() =>
-                      setFailedImages((prev) => ({ ...prev, [key]: true }))
-                    }
-                  />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center bg-[#09090B] p-3 text-center">
-                    <span className="text-[#FFCE00] text-xs font-black uppercase tracking-widest">
-                      {category}
-                    </span>
-                  </div>
-                )}
+                <Image
+                  src={`${item.imagePath}.webp`}
+                  alt={altText}
+                  width={208}
+                  height={312}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="eager"
+                  sizes="(max-width: 640px) 128px, (max-width: 768px) 160px, (max-width: 1024px) 192px, 208px"
+                />
               </div>
-            </button>
+            </a>
           );
         })}
-      </motion.div>
+      </div>
     </div>
   );
 };

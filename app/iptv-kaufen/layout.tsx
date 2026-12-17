@@ -4,7 +4,7 @@ import { CONSTANTS } from '@/lib/seo';
 
 const SITE_URL = CONSTANTS.SITE_URL;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/iptv-kaufen`;
+const PAGE_URL = `${SITE_URL}/iptv-kaufen/`;
 
 const clampTitle = (s: string, max = 60): string =>
   s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
@@ -104,8 +104,8 @@ const IPTVKaufenPageSchema = () => {
         '@id': `${SITE_URL}/#organization`,
         name: BRAND,
         alternateName: `${BRAND} Streaming`,
-        url: SITE_URL,
-        logo: `${SITE_URL}/img/iptv-logo.webp`,
+        url: `${SITE_URL}/de/`,
+        logo: `${SITE_URL}/img/logo.png`,
         image: `${SITE_URL}/img/structer.webp`,
         description: `${BRAND} ist ein vertrauenswürdiger Anbieter IPTV für Deutschland, Österreich und die Schweiz mit 36.000 Live TVs und 120.000 Filmen und Serien in 4K IPTV Ultra HD.`,
         contactPoint: {
@@ -126,7 +126,7 @@ const IPTVKaufenPageSchema = () => {
       {
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#website`,
-        url: SITE_URL,
+        url: `${SITE_URL}/de/`,
         name: BRAND,
         alternateName: `${BRAND} - Besten Anbieter IPTV Deutschland`,
         publisher: { '@id': `${SITE_URL}/#organization` },
@@ -134,26 +134,26 @@ const IPTVKaufenPageSchema = () => {
       },
       {
         '@type': 'WebPage',
-        '@id': `${PAGE_URL}/#webpage`,
+        '@id': `${PAGE_URL}#webpage`,
         url: PAGE_URL,
         name: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
         inLanguage: 'de-DE',
         isPartOf: { '@id': `${SITE_URL}/#website` },
-        about: { '@id': `${PAGE_URL}/#product` },
-        breadcrumb: { '@id': `${PAGE_URL}/#breadcrumb` },
+        about: { '@id': `${PAGE_URL}#product` },
+        breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}/#breadcrumb`,
+        '@id': `${PAGE_URL}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Startseite', item: SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE_URL}/de/` },
           { '@type': 'ListItem', position: 2, name: 'IPTV Kaufen', item: PAGE_URL },
         ],
       },
       {
         '@type': 'Product',
-        '@id': `${PAGE_URL}/#product`,
+        '@id': `${PAGE_URL}#product`,
         name: 'IPTV Kaufen Deutschland – IPTV Abonnement',
         sku: 'IPTV-KAUFEN-DE',
         category: 'Streaming Service',
@@ -176,7 +176,7 @@ const IPTVKaufenPageSchema = () => {
             priceValidUntil: '2027-12-31',
             validFrom: currentDate,
             availability: 'https://schema.org/InStock',
-            url: `${SITE_URL}/preise`,
+            url: `${SITE_URL}/de/plans/`,
             description: 'IPTV Kaufen – 3-Monats-Paket auf 1 Gerät mit 36.000 Live TVs.',
           },
           {
@@ -187,7 +187,7 @@ const IPTVKaufenPageSchema = () => {
             priceValidUntil: '2027-12-31',
             validFrom: currentDate,
             availability: 'https://schema.org/InStock',
-            url: `${SITE_URL}/preise`,
+            url: `${SITE_URL}/de/plans/`,
             description: 'IPTV Kaufen – 6-Monats-Paket auf 1 Gerät mit 36.000 Live TVs.',
           },
           {
@@ -198,7 +198,7 @@ const IPTVKaufenPageSchema = () => {
             priceValidUntil: '2027-12-31',
             validFrom: currentDate,
             availability: 'https://schema.org/InStock',
-            url: `${SITE_URL}/preise`,
+            url: `${SITE_URL}/de/plans/`,
             description: 'IPTV Kaufen – 12-Monats-Paket auf 1 Gerät mit 36.000 Live TVs.',
           },
           {
@@ -209,7 +209,7 @@ const IPTVKaufenPageSchema = () => {
             priceValidUntil: '2027-12-31',
             validFrom: currentDate,
             availability: 'https://schema.org/InStock',
-            url: `${SITE_URL}/preise`,
+            url: `${SITE_URL}/de/plans/`,
             description: 'IPTV Kaufen – 3-Monats-Paket auf 2 Geräten mit 36.000 Live TVs.',
           },
           {
@@ -220,7 +220,7 @@ const IPTVKaufenPageSchema = () => {
             priceValidUntil: '2027-12-31',
             validFrom: currentDate,
             availability: 'https://schema.org/InStock',
-            url: `${SITE_URL}/preise`,
+            url: `${SITE_URL}/de/plans/`,
             description: 'IPTV Kaufen – 6-Monats-Paket auf 2 Geräten mit 36.000 Live TVs.',
           },
           {
@@ -231,7 +231,7 @@ const IPTVKaufenPageSchema = () => {
             priceValidUntil: '2027-12-31',
             validFrom: currentDate,
             availability: 'https://schema.org/InStock',
-            url: `${SITE_URL}/preise`,
+            url: `${SITE_URL}/de/plans/`,
             description: 'IPTV Kaufen – 12-Monats-Paket auf 2 Geräten mit 36.000 Live TVs.',
           },
           {
@@ -242,7 +242,7 @@ const IPTVKaufenPageSchema = () => {
             priceValidUntil: '2027-12-31',
             validFrom: currentDate,
             availability: 'https://schema.org/InStock',
-            url: `${SITE_URL}/preise`,
+            url: `${SITE_URL}/de/plans/`,
             description: 'IPTV Kaufen – 3-Monats-Paket auf 3 Geräten mit 36.000 Live TVs.',
           },
           {
@@ -253,7 +253,7 @@ const IPTVKaufenPageSchema = () => {
             priceValidUntil: '2027-12-31',
             validFrom: currentDate,
             availability: 'https://schema.org/InStock',
-            url: `${SITE_URL}/preise`,
+            url: `${SITE_URL}/de/plans/`,
             description: 'IPTV Kaufen – 6-Monats-Paket auf 3 Geräten mit 36.000 Live TVs.',
           },
           {
@@ -264,14 +264,14 @@ const IPTVKaufenPageSchema = () => {
             priceValidUntil: '2027-12-31',
             validFrom: currentDate,
             availability: 'https://schema.org/InStock',
-            url: `${SITE_URL}/preise`,
+            url: `${SITE_URL}/de/plans/`,
             description: 'IPTV Kaufen – 12-Monats-Paket auf 3 Geräten mit 36.000 Live TVs.',
           },
         ],
       },
       {
         '@type': 'FAQPage',
-        '@id': `${PAGE_URL}/#faq`,
+        '@id': `${PAGE_URL}#faq`,
         mainEntity: [
           {
             '@type': 'Question',

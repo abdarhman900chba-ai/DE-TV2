@@ -216,7 +216,7 @@ export default function ArticleScrollSidebar({
 
             <div className="mt-5 pt-4 border-t border-[#FFFFFF]/20 text-center">
               <Link
-                href="/preise"
+                href="/de/plans/"
                 className="text-xs font-black text-[#FFFFFF] uppercase tracking-wider hover:underline inline-flex items-center gap-1 group"
               >
                 Alle IPTV Kaufen Pakete Ansehen
@@ -244,7 +244,7 @@ export default function ArticleScrollSidebar({
                 return (
                   <Link
                     key={relPost.slug}
-                    href={`/blog/${relPost.slug}`}
+                    href={`/de/blog/${relPost.slug}/`}
                     className="group block bg-[#FFFFFF] rounded-2xl overflow-hidden border-2 border-[#DD0000]/20 hover:border-[#DD0000] hover:shadow-[0_15px_35px_rgba(221,0,0,0.2)] hover:-translate-y-1 transition-all duration-500"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden bg-[#0a0a0c]">

@@ -1,13 +1,15 @@
-'use client';
-
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import type { Metadata } from 'next';
+import PricingSection from '@/app/components/PricingSection';
+import MovieSlider from '@/app/components/MovieSlider';
+import PartnerSlider from '@/app/components/PartnerSlider';
+import GlobalServerMap from '@/app/components/GlobalServerMap';
+import FAQ from '@/app/components/FAQ';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
 import { CONSTANTS } from '@/lib/seo';
-import { ProductSchema, FAQSchema } from './components/PageSchemas';
+import { ProductSchema, FAQSchema } from '@/app/components/PageSchemas';
 import { blogPosts } from '@/lib/blog';
-import GermanFlag from './components/GermanFlag';
+import GermanFlag from '@/app/components/GermanFlag';
 import {
   PlayCircle,
   UserCheck,
@@ -31,54 +33,24 @@ import {
   Smartphone,
   BarChart,
 } from 'lucide-react';
-import { FadeIn, FadeInStagger, FadeInItem } from './components/AnimatedSection';
-import AnimatedCounter from './components/AnimatedCounter';
-import TargetCountries from './components/TargetCountries';
-import ShareButtons from './components/ShareButtons';
+import { FadeIn, FadeInStagger, FadeInItem } from '@/app/components/AnimatedSection';
+import AnimatedCounter from '@/app/components/AnimatedCounter';
+import TargetCountries from '@/app/components/TargetCountries';
+import ShareButtons from '@/app/components/ShareButtons';
 
-const PricingSection = dynamic(() => import('./components/PricingSection'), {
-  loading: () => (
-    <div className="min-h-[600px] flex items-center justify-center">
-      <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#DD0000] border-t-transparent" />
-    </div>
-  ),
-});
-
-const MovieSlider = dynamic(() => import('./components/MovieSlider'), {
-  loading: () => (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-7xl mx-auto px-4">
-      {[...Array(4)].map((_, i) => (
-        <div key={i} className="aspect-[2/3] bg-[#121214] rounded-2xl animate-pulse" />
-      ))}
-    </div>
-  ),
-});
-
-const PartnerSlider = dynamic(() => import('./components/PartnerSlider'), {
-  loading: () => <div className="h-32 bg-transparent max-w-7xl mx-auto" />,
-});
-
-const GlobalServerMap = dynamic(() => import('./components/GlobalServerMap'), {
-  loading: () => (
-    <div className="h-[400px] bg-[#121214] rounded-3xl animate-pulse max-w-7xl mx-auto" />
-  ),
-});
-
-const FAQ = dynamic(() => import('./components/FAQ'), {
-  loading: () => (
-    <div className="min-h-[400px] flex items-center justify-center">
-      <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#DD0000] border-t-transparent" />
-    </div>
-  ),
-});
+export const metadata: Metadata = {
+  alternates: {
+    canonical: CONSTANTS.HOME_URL,
+    languages: {
+      'de-DE': CONSTANTS.HOME_URL,
+      'de-AT': CONSTANTS.HOME_URL,
+      'de-CH': CONSTANTS.HOME_URL,
+      'x-default': CONSTANTS.HOME_URL,
+    },
+  },
+};
 
 export default function Home() {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
   return (
     <div className="flex flex-col min-h-screen bg-[#0a0a0c] text-slate-100 overflow-hidden">
       <ProductSchema />
@@ -102,7 +74,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#08080A]/20 via-[#08080A]/10 to-[#08080A]/20" />
         </div>
 
-        <FadeIn className="relative z-10 max-w-5xl mx-auto flex flex-col items-center justify-center my-auto w-full">
+        <div className="animate-hero relative z-10 max-w-5xl mx-auto flex flex-col items-center justify-center my-auto w-full">
           <div className="inline-flex items-center gap-2 bg-[#DD0000]/20 border border-[#DD0000]/40 px-5 py-2 rounded-full mb-6 backdrop-blur-md">
             <Medal className="w-4 h-4 text-[#FFCE00]" />
             <span className="text-[#FAFAFA] font-extrabold text-xs uppercase tracking-widest flex items-center gap-2">
@@ -122,13 +94,13 @@ export default function Home() {
 
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-center w-full max-w-md sm:max-w-xl mx-auto px-4">
             <Link
-              href="/preise"
+              href="/de/plans/"
               className="w-full sm:w-auto text-center whitespace-nowrap py-3.5 px-8 rounded-full bg-[#DD0000] text-[#FAFAFA] font-black text-sm hover:bg-[#B00000] transition-all hover:scale-105 uppercase tracking-wider shrink-0 shadow-lg shadow-[#DD0000]/30 border border-[#FFCE00]"
             >
               IPTV Jetzt Kaufen
             </Link>
             <Link
-              href="/kostenlos-testen"
+              href="/kostenlos-testen/"
               className="w-full sm:w-auto text-center whitespace-nowrap py-3.5 px-8 rounded-full bg-[#1A1A1E]/80 text-[#f2ebeb] border border-[#FAFAFA]/20 font-black text-sm hover:bg-[#FAFAFA]/10 transition-all hover:scale-105 uppercase tracking-wider flex items-center justify-center gap-2 shrink-0 backdrop-blur-md"
             >
               <PlayCircle className="w-5 h-5 text-[#FFCE00] shrink-0" /> Kostenlos IPTV Testen
@@ -140,12 +112,12 @@ export default function Home() {
             <span className="flex items-center gap-2"><ShieldCheck className="w-5 h-5 text-[#FFCE00]" /> 99,9% Server Uptime</span>
             <span className="flex items-center gap-2"><CheckCircle2 className="w-5 h-5 text-[#FFCE00]" /> Anti-Freeze Technologie</span>
           </div>
-        </FadeIn>
+        </div>
       </section>
 
       {/* Partner Slider */}
       <div className="min-h-[128px]">
-        {isMounted ? <PartnerSlider /> : <div className="h-32 bg-transparent" />}
+        <PartnerSlider />
       </div>
 
       {/* ============================================================
@@ -336,7 +308,7 @@ export default function Home() {
           </p>
           <div className="w-full flex justify-center mt-8">
             <Link
-              href="/preise"
+              href="/de/plans/"
               className="bg-[#DD0000] border border-[#FFCE00] px-8 py-3 text-sm font-black uppercase tracking-widest text-[#FAFAFA] hover:bg-[#B00000] transition-transform hover:scale-105 rounded-full shadow-xl shadow-[#DD0000]/30"
             >
               IPTV Abonnement Aktivieren
@@ -362,20 +334,12 @@ export default function Home() {
             </p>
           </div>
         </FadeIn>
-        {isMounted ? (
-          <MovieSlider />
-        ) : (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-7xl mx-auto px-4">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="aspect-[2/3] bg-[#121214] rounded-2xl" />
-            ))}
-          </div>
-        )}
+        <MovieSlider />
       </section>
 
       {/* Pricing */}
       <div className="min-h-[600px] bg-[#0a0a0c]" id="pricing-section">
-        {isMounted ? <PricingSection /> : <div className="h-[600px] bg-transparent" />}
+        <PricingSection />
       </div>
 
       <section className="w-full max-w-4xl mx-auto px-4 my-8 flex justify-center items-center">
@@ -484,7 +448,7 @@ export default function Home() {
       </section>
 
       <div className="min-h-[400px] bg-[#0a0a0c]">
-        {isMounted ? <GlobalServerMap /> : <div className="h-[400px] bg-transparent" />}
+        <GlobalServerMap />
       </div>
 
       {/* Benefits — "besten anbieter iptv" */}
@@ -726,7 +690,7 @@ export default function Home() {
 
               <div className="w-full flex sm:inline-flex mt-8">
                 <Link
-                  href="/preise"
+                  href="/de/plans/"
                   className="w-full sm:w-auto text-center whitespace-nowrap bg-[#DD0000] px-8 py-4 text-xs font-black uppercase tracking-widest text-[#FAFAFA] hover:bg-[#B00000] transition-all hover:scale-105 rounded-full shrink-0 shadow-lg shadow-[#DD0000]/30 border border-[#FFCE00]"
                 >
                   4K IPTV Jetzt Kaufen
@@ -1080,7 +1044,7 @@ export default function Home() {
 
       {/* FAQ */}
       <div className="min-h-[400px] bg-[#0a0a0c]">
-        {isMounted ? <FAQ /> : <div className="h-[400px] bg-transparent" />}
+        <FAQ />
       </div>
 
       {/* Blog */}
@@ -1106,7 +1070,7 @@ export default function Home() {
 
             <div className="flex shrink-0">
               <Link
-                href="/blog"
+                href="/de/blog/"
                 className="whitespace-nowrap px-7 py-4 rounded-2xl bg-[#DD0000] text-[#FAFAFA] font-black hover:bg-[#B00000] transition-all duration-300 flex items-center gap-3 group shrink-0 shadow-xl border border-[#FFCE00] hover:shadow-[0_10px_25px_rgba(221,0,0,0.3)]"
               >
                 <span className="uppercase text-xs tracking-wider">Alle IPTV Artikel</span>
@@ -1118,7 +1082,7 @@ export default function Home() {
           <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
             {blogPosts.slice(0, 3).map((post) => (
               <div key={post.id} className="group cursor-pointer h-full">
-                <Link href={`/blog/${post.slug}`} className="block h-full">
+                <Link href={`/de/blog/${post.slug}/`} className="block h-full">
                   <div className="bg-[#FAFAFA] text-[#1A1A1E] rounded-3xl p-4 border-2 border-[#DD0000]/15 shadow-md hover:border-[#DD0000] hover:shadow-[0_20px_40px_rgba(221,0,0,0.18)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between h-full relative">
                     <div>
                       <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#1A1A1E]">
@@ -1224,13 +1188,13 @@ export default function Home() {
 
               <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md mx-auto">
                 <Link
-                  href="/preise"
+                  href="/de/plans/"
                   className="w-full sm:w-auto text-center whitespace-nowrap rounded-2xl bg-[#DD0000] px-8 py-4 text-xs sm:text-sm font-black uppercase tracking-widest text-[#FAFAFA] hover:bg-[#B00000] transition-all hover:scale-105 shrink-0 shadow-lg shadow-[#DD0000]/25 border border-[#FFCE00]"
                 >
                   IPTV Kaufen Jetzt
                 </Link>
                 <Link
-                  href="/firestick-einrichtung"
+                  href="/einrichtung/"
                   className="w-full sm:w-auto text-center whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-2xl border border-[#DD0000]/30 bg-[#FAFAFA] px-8 py-4 text-xs sm:text-sm font-black uppercase tracking-widest text-[#1A1A1E] hover:bg-[#DD0000]/10 transition-all hover:scale-105 shrink-0 shadow-sm"
                 >
                   <Settings className="h-4 w-4 text-[#DD0000] shrink-0" /> IPTV Anleitung

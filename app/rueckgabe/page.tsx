@@ -1,6 +1,6 @@
 import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
 import Link from 'next/link';
-import GermanFlag from '../components/GermanFlag';
+import GermanFlag from '@/app/components/GermanFlag';
 import {
   RefreshCw,
   ShieldCheck,
@@ -17,7 +17,7 @@ import {
 
 const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/rueckgabe`;
+const PAGE_URL = `${SITE_URL}/rueckgabe/`;
 
 // ---------------------------------------------------------------------------
 // METADATA
@@ -25,7 +25,7 @@ const PAGE_URL = `${SITE_URL}/rueckgabe`;
 export const metadata = generateSEOMetadata(
   'Rückgabe & Garantie Policy',
   `Lesen Sie die offiziellen Bedingungen der ${BRAND} 7-Tage-Qualitätsgarantie. Transparente technische Richtlinien und Support-Verfahren für deutsche, österreichische und schweizer Kunden.`,
-  '/rueckgabe'
+  '/rueckgabe/'
 );
 
 // ---------------------------------------------------------------------------
@@ -37,7 +37,7 @@ const RefundSchema = () => {
     '@graph': [
       {
         '@type': 'WebPage',
-        '@id': `${PAGE_URL}/#webpage`,
+        '@id': `${PAGE_URL}#webpage`,
         url: PAGE_URL,
         name: `Rückgabe & Garantie Policy | ${BRAND}`,
         description: `${BRAND} Rückerstattungs- und 7-Tage-Qualitätsgarantie-Policy. Transparente technische Richtlinien und Support-Verfahren.`,
@@ -47,15 +47,15 @@ const RefundSchema = () => {
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}/#breadcrumb`,
+        '@id': `${PAGE_URL}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Startseite', item: SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE_URL}/de/` },
           { '@type': 'ListItem', position: 2, name: 'Rückgabe & Garantie', item: PAGE_URL },
         ],
       },
       {
         '@type': 'FAQPage',
-        '@id': `${PAGE_URL}/#faq`,
+        '@id': `${PAGE_URL}#faq`,
         mainEntity: [
           {
             '@type': 'Question',
@@ -352,13 +352,13 @@ export default function RefundPolicyPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full max-w-md mx-auto">
               <Link
-                href="/support"
+                href="/de/contact/"
                 className="w-full sm:w-auto text-center px-8 py-4 rounded-full bg-[#DD0000] text-[#FFFFFF] font-black text-xs uppercase tracking-widest hover:bg-[#B00000] transition-all shadow-md border border-[#FFCE00]/30"
               >
                 Sofortige Hilfe Erhalten
               </Link>
               <Link
-                href="/einrichtung"
+                href="/einrichtung/"
                 className="w-full sm:w-auto text-center px-8 py-4 rounded-full bg-[#0a0a0c] text-[#FFFFFF] font-black text-xs uppercase tracking-widest border-2 border-[#DD0000] hover:bg-[#DD0000] transition-all"
               >
                 Einrichtungsanleitung
@@ -370,7 +370,7 @@ export default function RefundPolicyPage() {
         {/* Back link */}
         <div className="mt-16 pt-8 border-t border-white/10 text-center">
           <Link
-            href="/"
+            href="/de/"
             className="inline-flex items-center gap-2 text-[#FFCE00] hover:text-[#FFFFFF] transition-colors font-black text-xs uppercase tracking-widest"
           >
             ← Zurück zur Startseite

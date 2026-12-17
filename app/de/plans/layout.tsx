@@ -14,7 +14,7 @@ const clampDescription = (s: string, max = 160): string =>
 // SEO CONSTANTS
 const SITE_URL = CONSTANTS.SITE_URL;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/preise`;
+const PAGE_URL = `${SITE_URL}/de/plans/`;
 
 // ---------------------------------------------------------------------------
 // SEO STRINGS
@@ -162,8 +162,8 @@ const PricingPageSchema = () => {
         '@id': `${SITE_URL}/#organization`,
         name: BRAND,
         alternateName: `${BRAND} Streaming`,
-        url: SITE_URL,
-        logo: `${SITE_URL}/img/iptv-logo.webp`,
+        url: `${SITE_URL}/de/`,
+        logo: `${SITE_URL}/img/logo.png`,
         email: CONSTANTS.CONTACT?.email || '',
         telephone: CONSTANTS.CONTACT?.phone || '',
         contactPoint: {
@@ -181,7 +181,7 @@ const PricingPageSchema = () => {
       // PRODUCT — Pricing Offers with Digital Delivery (EUR)
       {
         '@type': 'Product',
-        '@id': `${PAGE_URL}/#product`,
+        '@id': `${PAGE_URL}#product`,
         name: `${BRAND} IPTV Kaufen Abonnement Pakete`,
         alternateName: 'IPTV Kaufen',
         image: `${SITE_URL}/img/structer.webp`,
@@ -315,7 +315,7 @@ const PricingPageSchema = () => {
       // FAQ SECTION — German DACH
       {
         '@type': 'FAQPage',
-        '@id': `${PAGE_URL}/#faq`,
+        '@id': `${PAGE_URL}#faq`,
         mainEntity: [
           {
             '@type': 'Question',
@@ -387,13 +387,13 @@ const PricingPageSchema = () => {
       // BREADCRUMB — German
       {
         '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}/#breadcrumb`,
+        '@id': `${PAGE_URL}#breadcrumb`,
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Startseite',
-            item: SITE_URL,
+            item: `${SITE_URL}/de/`,
           },
           {
             '@type': 'ListItem',

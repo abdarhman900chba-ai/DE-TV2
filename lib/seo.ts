@@ -7,6 +7,8 @@ import { Metadata } from 'next';
 const DOMAIN = 'iptvkaufen.vip';
 const BRAND_NAME = 'IPTV Kaufen';
 const SITE_URL = `https://${DOMAIN}`;
+// Canonical homepage. `/` permanently redirects here (see next.config.ts).
+const HOME_URL = `${SITE_URL}/de/`;
 const FOCUS_KEYWORD = 'iptv kaufen';
 const SECONDARY_FOCUS_KEYWORD = 'iptv smarters pro';
 const TERTIARY_FOCUS_KEYWORD = 'anbieter iptv';
@@ -25,6 +27,7 @@ export const CONSTANTS = {
   DOMAIN,
   BRAND_NAME,
   SITE_URL,
+  HOME_URL,
   FOCUS_KEYWORD,
   SECONDARY_FOCUS_KEYWORD,
   TERTIARY_FOCUS_KEYWORD,
@@ -119,7 +122,7 @@ export const CONSTANTS = {
 export const generateSEOMetadata = (
   pageName: string,
   description?: string,
-  path: string = '/'
+  path: string = '/de/'
 ): Metadata => {
   // Enforces strict 150-160 character count for Google snippet optimisation
   const defaultDescription =
@@ -131,10 +134,7 @@ export const generateSEOMetadata = (
   const formattedTitle =
     defaultTitle.length > 60 ? defaultTitle.substring(0, 60) : defaultTitle;
 
-  const fullCanonicalUrl =
-    path === '/'
-      ? SITE_URL
-      : `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+  const fullCanonicalUrl = `${SITE_URL}${path}`;
 
   return {
     title: formattedTitle,
@@ -162,7 +162,7 @@ export const generateSEOMetadata = (
       type: 'website',
       images: [
         {
-          url: `${SITE_URL}/img/og-image.webp`,
+          url: `${SITE_URL}/img/structer.webp`,
           width: 1200,
           height: 630,
           alt: `${BRAND_NAME} – ${FOCUS_KEYWORD}`,
@@ -173,7 +173,7 @@ export const generateSEOMetadata = (
       card: 'summary_large_image',
       title: formattedTitle,
       description: defaultDescription,
-      images: [`${SITE_URL}/img/og-image.webp`],
+      images: [`${SITE_URL}/img/structer.webp`],
     },
     robots: {
       index: true,
@@ -186,7 +186,7 @@ export const generateSEOMetadata = (
         'max-snippet': -1,
       },
     },
-    authors: [{ name: BRAND_NAME, url: SITE_URL }],
+    authors: [{ name: BRAND_NAME, url: `${SITE_URL}/de/` }],
     creator: BRAND_NAME,
     publisher: BRAND_NAME,
     category: 'Entertainment',
@@ -208,8 +208,8 @@ export const generateOrganizationSchema = () => {
     '@type': 'Organization',
     '@id': ORGANIZATION_ID,
     name: BRAND_NAME,
-    url: SITE_URL,
-    logo: `${SITE_URL}/img/iptv-logo.webp`,
+    url: `${SITE_URL}/de/`,
+    logo: `${SITE_URL}/img/logo.png`,
     description:
       'Führender Anbieter IPTV für Deutschland, Österreich und die Schweiz mit gestochen scharfem Live-TV, allen deutschen Sendern und Premium-Sport in 4K. Jetzt IPTV kaufen und sofort streamen.',
     address: {
@@ -257,7 +257,7 @@ export const generateProductSchema = (
       price: price,
       priceCurrency: currency,
       availability: 'https://schema.org/InStock',
-      url: `${SITE_URL}/preise`,
+      url: `${SITE_URL}/de/plans/`,
       seller: {
         '@id': ORGANIZATION_ID,
       },
@@ -278,8 +278,8 @@ export const generateLocalBusinessSchema = () => {
     '@type': 'LocalBusiness',
     '@id': `${SITE_URL}/#localbusiness`,
     name: BRAND_NAME,
-    url: SITE_URL,
-    image: `${SITE_URL}/img/og-image.webp`,
+    url: `${SITE_URL}/de/`,
+    image: `${SITE_URL}/img/structer.webp`,
     description:
       'Anbieter IPTV für Deutschland, Österreich und die Schweiz mit 4K-Live-TV, Sport und VOD-Streaming für Haushalte in Berlin, Hamburg, München, Wien und Zürich. IPTV Smarters Pro kompatibel.',
     priceRange: '€€',

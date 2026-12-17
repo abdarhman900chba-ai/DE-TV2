@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import { CONSTANTS } from '@/lib/seo';
 import Link from 'next/link';
-import GermanFlag from '../components/GermanFlag';
+import GermanFlag from '@/app/components/GermanFlag';
 import {
   HelpCircle,
   Tv,
@@ -20,11 +20,11 @@ import {
   Sparkles,
   MessageCircle,
 } from 'lucide-react';
-import ShareButtons from '../components/ShareButtons';
+import ShareButtons from '@/app/components/ShareButtons';
 
 const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/faq`;
+const PAGE_URL = `${SITE_URL}/de/faq/`;
 
 // ---------------------------------------------------------------------------
 // SVG Flags — DE, AT, CH, UK (Deutschland First)
@@ -148,7 +148,7 @@ export default function FAQPage() {
     '@graph': [
       {
         '@type': 'FAQPage',
-        '@id': `${PAGE_URL}/#faq`,
+        '@id': `${PAGE_URL}#faq`,
         mainEntity: faqList.map((f) => ({
           '@type': 'Question',
           name: f.q,
@@ -160,15 +160,15 @@ export default function FAQPage() {
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}/#breadcrumb`,
+        '@id': `${PAGE_URL}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Startseite', item: SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE_URL}/de/` },
           { '@type': 'ListItem', position: 2, name: 'FAQ', item: PAGE_URL },
         ],
       },
       {
         '@type': 'WebPage',
-        '@id': `${PAGE_URL}/#webpage`,
+        '@id': `${PAGE_URL}#webpage`,
         url: PAGE_URL,
         name: `${BRAND} FAQ | Help Center`,
         isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -180,7 +180,7 @@ export default function FAQPage() {
           width: '1200',
           height: '630',
         },
-        breadcrumb: { '@id': `${PAGE_URL}/#breadcrumb` },
+        breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
       },
     ],
   };
@@ -510,7 +510,7 @@ export default function FAQPage() {
                 <MessageCircle className="w-4 h-4" /> WhatsApp Support
               </a>
               <Link
-                href="/preise"
+                href="/de/plans/"
                 className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#FFCE00] text-[#8C0000] font-black text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-xl"
               >
                 Alle IPTV Pakete
@@ -521,7 +521,7 @@ export default function FAQPage() {
 
         <div className="mt-12 text-center">
           <Link
-            href="/"
+            href="/de/"
             className="inline-flex items-center gap-2 text-[#FFCE00] hover:text-[#FFFFFF] transition-colors font-black text-xs uppercase tracking-widest"
           >
             ← Zurück zur Startseite

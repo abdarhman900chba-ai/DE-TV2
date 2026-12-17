@@ -3,7 +3,7 @@ import { CONSTANTS } from '@/lib/seo';
 
 const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/faq`;
+const PAGE_URL = `${SITE_URL}/de/faq/`;
 
 const clampTitle = (s: string, max = 60): string =>
   s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';

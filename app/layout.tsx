@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import Header from './components/Header';
-import FloatingWhatsApp from './components/FloatingWhatsApp';
-import Footer from './components/Footer';
+import Header from '@/app/components/Header';
+import FloatingWhatsApp from '@/app/components/FloatingWhatsApp';
+import Footer from '@/app/components/Footer';
 import { CONSTANTS } from '@/lib/seo';
 import { GoogleAnalytics } from '@next/third-parties/google';
-import Loading from './components/loading';
+import Loading from '@/app/components/loading';
+import NewYearCelebration from '@/app/components/NewYearCelebration';
 
-const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
+const SITE_URL = CONSTANTS.SITE_URL;
 
 // ---------------------------------------------------------------------------
 // SEO SAFETY HELPERS
@@ -77,17 +78,11 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: './',
-    languages: {
-      'de-DE': SITE_URL,
-      'de-AT': SITE_URL,
-      'de-CH': SITE_URL,
-      'x-default': SITE_URL,
-    },
   },
   openGraph: {
     title: SEO_OG_TITLE,
     description: SEO_OG_DESCRIPTION,
-    url: SITE_URL,
+    url: `${SITE_URL}/de/`,
     siteName: BRAND,
     locale: 'de_DE',
     type: 'website',
@@ -128,15 +123,7 @@ export const metadata: Metadata = {
       { url: '/img/favicons/apple-touch-icon-152x152.png', sizes: '152x152', type: 'image/png' },
       { url: '/img/favicons/apple-touch-icon-180x180.png', sizes: '180x180', type: 'image/png' },
     ],
-    other: [
-      {
-        rel: 'mask-icon',
-        url: '/img/favicons/safari-pinned-tab.svg',
-        color: '#DD0000',
-      },
-    ],
   },
-  manifest: '/img/favicons/site.webmanifest',
   appleWebApp: {
     capable: true,
     title: BRAND,
@@ -144,8 +131,6 @@ export const metadata: Metadata = {
   },
   other: {
     'msapplication-TileColor': '#0a0a0c',
-    'msapplication-TileImage': '/img/favicons/mstile-144x144.png',
-    'msapplication-config': '/img/favicons/browserconfig.xml',
   },
   category: 'entertainment',
   keywords: [
@@ -195,8 +180,8 @@ const OrganizationSchema = () => (
         '@id': `${SITE_URL}/#organization`,
         name: BRAND,
         alternateName: `${BRAND} Streaming`,
-        url: SITE_URL,
-        logo: `${SITE_URL}/img/iptv-logo.webp`,
+        url: `${SITE_URL}/de/`,
+        logo: `${SITE_URL}/img/logo.png`,
         image: `${SITE_URL}/img/structer.webp`,
         description: `IPTV kaufen beim besten Anbieter IPTV: 36.000+ Sender, 120.000+ Filme & Serien in 4K. IPTV Smarters Pro, kostenlos testen, per WhatsApp einrichten.`,
         contactPoint: {
@@ -228,7 +213,7 @@ const WebSiteSchema = () => (
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#website`,
-        url: SITE_URL,
+        url: `${SITE_URL}/de/`,
         name: BRAND,
         alternateName: `${BRAND} - Bester Anbieter IPTV Deutschland`,
         publisher: { '@id': `${SITE_URL}/#organization` },
@@ -255,6 +240,7 @@ export default function RootLayout({
         <OrganizationSchema />
         <WebSiteSchema />
 
+        <NewYearCelebration />
         <Loading />
         <Header />
         <main className="relative z-10">{children}</main>

@@ -1,6 +1,6 @@
 import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
 import Link from 'next/link';
-import GermanFlag from '../components/GermanFlag';
+import GermanFlag from '@/app/components/GermanFlag';
 import {
   ShieldCheck,
   Mail,
@@ -16,7 +16,7 @@ import {
 
 const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/impressum`;
+const PAGE_URL = `${SITE_URL}/de/impressum/`;
 
 // ---------------------------------------------------------------------------
 // METADATA
@@ -24,7 +24,7 @@ const PAGE_URL = `${SITE_URL}/impressum`;
 export const metadata = generateSEOMetadata(
   'Impressum & Urheberrecht',
   `Offizielles Impressum und Urheberrechtshinweise von ${BRAND} gemäß §5 TMG. Informationen zu Anbieterkennzeichnung, Kontakt und Verfahren für Urheberrechtsbeschwerden.`,
-  '/impressum'
+  '/de/impressum/'
 );
 
 // ---------------------------------------------------------------------------
@@ -36,7 +36,7 @@ const ImpressumSchema = () => {
     '@graph': [
       {
         '@type': 'WebPage',
-        '@id': `${PAGE_URL}/#webpage`,
+        '@id': `${PAGE_URL}#webpage`,
         url: PAGE_URL,
         name: `Impressum & Urheberrecht | ${BRAND}`,
         description: `${BRAND} Impressum gemäß §5 TMG und Urheberrechtshinweise. Anbieterkennzeichnung, Kontaktdaten und Verfahren für Urheberrechtsbeschwerden.`,
@@ -46,9 +46,9 @@ const ImpressumSchema = () => {
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}/#breadcrumb`,
+        '@id': `${PAGE_URL}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Startseite', item: SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE_URL}/de/` },
           { '@type': 'ListItem', position: 2, name: 'Impressum', item: PAGE_URL },
         ],
       },
@@ -118,7 +118,7 @@ export default function ImpressumPage() {
           </p>
           <div className="w-full sm:w-auto mt-2">
             <Link
-              href="/preise"
+              href="/de/plans/"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#FFCE00] text-[#8C0000] hover:bg-[#0a0a0c] hover:text-[#FFCE00] hover:scale-105 transition-all duration-300 px-10 py-4 rounded-full font-black text-sm uppercase tracking-widest shadow-2xl"
             >
               <span>IPTV Kaufen Pakete Ansehen</span>
@@ -238,7 +238,7 @@ export default function ImpressumPage() {
               2. Urheberrechts-Compliance
             </h2>
             <p className="text-[#FFFFFF]/80 text-base font-medium leading-relaxed">
-              {BRAND} ("wir", "uns" oder "unser") verpflichtet sich, die Rechte von Urheberrechtsinhabern weltweit zu respektieren und hält sich strikt an die Bestimmungen des deutschen Urheberrechtsgesetzes (UrhG), des österreichischen Urheberrechtsgesetzes sowie des schweizerischen Urheberrechtsgesetzes (URG) und die DSGVO. Wir erwarten von allen unseren Nutzern und Partnern, dass sie dieselben Standards einhalten.
+              {BRAND} (&quot;wir&quot;, &quot;uns&quot; oder &quot;unser&quot;) verpflichtet sich, die Rechte von Urheberrechtsinhabern weltweit zu respektieren und hält sich strikt an die Bestimmungen des deutschen Urheberrechtsgesetzes (UrhG), des österreichischen Urheberrechtsgesetzes sowie des schweizerischen Urheberrechtsgesetzes (URG) und die DSGVO. Wir erwarten von allen unseren Nutzern und Partnern, dass sie dieselben Standards einhalten.
             </p>
           </section>
 
@@ -343,7 +343,7 @@ export default function ImpressumPage() {
               8. Kontakt &amp; Rechtliche Hinweise
             </h2>
             <p className="text-[#FFFFFF]/80 text-base font-medium leading-relaxed">
-              Für alle urheberrechtlichen und Impressum-relevanten Angelegenheiten kontaktieren Sie uns bitte unter <a href={`mailto:dmca@${CONSTANTS.DOMAIN}`} className="text-[#FFCE00] font-black hover:underline">dmca@{CONSTANTS.DOMAIN}</a>. Für allgemeinen Kundensupport nutzen Sie bitte unser 24/7 <Link href="/support" className="text-[#FFCE00] font-black hover:underline">WhatsApp Support Team</Link>.
+              Für alle urheberrechtlichen und Impressum-relevanten Angelegenheiten kontaktieren Sie uns bitte unter <a href={`mailto:dmca@${CONSTANTS.DOMAIN}`} className="text-[#FFCE00] font-black hover:underline">dmca@{CONSTANTS.DOMAIN}</a>. Für allgemeinen Kundensupport nutzen Sie bitte unser 24/7 <Link href="/de/contact/" className="text-[#FFCE00] font-black hover:underline">WhatsApp Support Team</Link>.
             </p>
           </section>
 
@@ -370,7 +370,7 @@ export default function ImpressumPage() {
         {/* Back link */}
         <div className="mt-16 pt-8 border-t border-white/10 text-center">
           <Link
-            href="/"
+            href="/de/"
             className="inline-flex items-center gap-2 text-[#FFCE00] hover:text-[#FFFFFF] transition-colors font-black text-xs uppercase tracking-widest"
           >
             ← Zurück zur Startseite

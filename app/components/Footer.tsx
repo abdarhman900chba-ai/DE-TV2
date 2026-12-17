@@ -63,31 +63,31 @@ const flags = [
 ];
 
 const navigationLinks = [
-  { name: 'Startseite', href: '/' },
-  { name: 'Preise & Pakete', href: '/preise' },
-  { name: 'Einrichtungsanleitung', href: '/einrichtung' },
-  { name: 'Bewertungen & Feedback', href: '/bewertungen' },
-  { name: 'FAQ', href: '/faq' },
-  { name: 'Blog & Ratgeber', href: '/blog' },
-  { name: 'Support', href: '/support' },
-  { name: 'Reseller Werden', href: '/reseller-werden' },
+  { name: 'Startseite', href: '/de/' },
+  { name: 'Preise & Pakete', href: '/de/plans/' },
+  { name: 'Einrichtungsanleitung', href: '/einrichtung/' },
+  { name: 'Bewertungen & Feedback', href: '/bewertungen/' },
+  { name: 'FAQ', href: '/de/faq/' },
+  { name: 'Blog & Ratgeber', href: '/de/blog/' },
+  { name: 'Support', href: '/de/contact/' },
+  { name: 'Reseller Werden', href: '/reseller-werden/' },
 ];
 
 const legalLinks = [
-  { name: 'Über Uns', href: '/ueber-uns' },
-  { name: 'Allgemeine Geschäftsbedingungen', href: '/agb' },
-  { name: 'Datenschutzerklärung', href: '/datenschutz' },
-  { name: 'Rückgabe & Garantie', href: '/rueckgabe' },
-  { name: 'DMCA', href: '/dmca' },
+  { name: 'Über Uns', href: '/de/about/' },
+  { name: 'Allgemeine Geschäftsbedingungen', href: '/agb/' },
+  { name: 'Datenschutzerklärung', href: '/de/datenschutz/' },
+  { name: 'Rückgabe & Garantie', href: '/rueckgabe/' },
+  { name: 'DMCA', href: '/de/impressum/' },
 ];
 
 // ---------------------------------------------------------------------------
 // BRAND LINKS — werden in der Signature Strip angezeigt
 // ---------------------------------------------------------------------------
 const brandLinks = [
-  { name: 'IPTV Kaufen', href: '/iptv-kaufen' },
-  { name: 'Kostenlos Testen', href: '/kostenlos-testen' },
-  { name: 'Anbieter IPTV', href: '/anbieter-iptv' },
+  { name: 'IPTV Kaufen', href: '/iptv-kaufen/' },
+  { name: 'Kostenlos Testen', href: '/kostenlos-testen/' },
+  { name: 'Anbieter IPTV', href: '/anbieter-iptv/' },
 ];
 
 export default function Footer() {
@@ -104,7 +104,7 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-5 flex flex-col justify-between">
             <div>
               <Link
-                href="/"
+                href="/de/"
                 className="flex items-center gap-3 mb-5 group inline-flex"
                 aria-label={`${CONSTANTS.BRAND_NAME} - Startseite`}
               >
@@ -213,7 +213,7 @@ export default function Footer() {
               {channelsData.map((category) => (
                 <li key={category.slug}>
                   <Link
-                    href={`/sender/${category.slug}`}
+                    href={`/sender/${category.slug}/`}
                     className="text-white/80 hover:text-[#FFCE00] transition-colors block"
                   >
                     {category.name.replace(/\s*\([^)]*\)/g, "")}

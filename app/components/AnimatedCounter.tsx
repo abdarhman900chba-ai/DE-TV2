@@ -1,73 +1,60 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
-import { useInView } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 
-export default function AnimatedCounter({ 
-  value, 
-  suffix = '', 
+export default function AnimatedCounter({
+  value,
+  suffix = '',
   prefix = '',
   decimals = 0,
-  duration = 2 
-}: { 
+  duration = 2,
+}: {
   value: number;
   suffix?: string;
   prefix?: string;
   decimals?: number;
   duration?: number;
 }) {
-  const [count, setCount] = useState(0);
-  const [mounted, setMounted] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-50px' });
 
+  // en-CA uses a comma for thousands and a period for decimals.
+  const format = (val: number) =>
+    `${prefix}${(decimals > 0 ? val : Math.floor(val)).toLocaleString('en-CA', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    })}${suffix}`;
+  const finalText = format(value);
+
+  // Counts up once when scrolled into view. The server renders the final number.
   useEffect(() => {
-    setMounted(true);
-  }, []);
+    const el = ref.current;
+    if (!el) return;
+    el.textContent = format(0);
 
-  useEffect(() => {
-    if (isInView && mounted) {
-      let startTime: number | null = null;
-      let animationFrame: number;
-      const startValue = 0;
-      const endValue = value;
-
-      const animate = (timestamp: number) => {
-        if (!startTime) startTime = timestamp;
-        const progress = Math.min(1, (timestamp - startTime) / (duration * 1000));
-        
-        if (progress < 1) {
-          // Cubic ease-out curve for natural deceleration
-          const easingProgress = 1 - Math.pow(1 - progress, 3);
-          setCount(startValue + (endValue * easingProgress));
-          animationFrame = requestAnimationFrame(animate);
-        } else {
-          setCount(endValue);
-        }
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      let start: number | null = null;
+      const step = (now: number) => {
+        start ??= now;
+        const progress = Math.min(1, (now - start) / (duration * 1000));
+        // Cubic ease-out
+        el.textContent = progress < 1 ? format(value * (1 - (1 - progress) ** 3)) : finalText;
+        if (progress < 1) frame = requestAnimationFrame(step);
       };
+      frame = requestAnimationFrame(step);
+    });
+    observer.observe(el);
 
-      animationFrame = requestAnimationFrame(animate);
-      return () => cancelAnimationFrame(animationFrame);
-    }
-  }, [value, duration, isInView, mounted]);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      el.textContent = finalText;
+    };
+    // `format` is derived from the props listed here.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value, duration, finalText]);
 
-  // Format with Canadian locale standards (en-CA uses comma for thousands, period for decimals)
-  const formatValue = (val: number) => {
-    if (decimals > 0) {
-      return val.toLocaleString('en-CA', {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals,
-      });
-    }
-    return Math.floor(val).toLocaleString('en-CA');
-  };
-
-  const formattedCount = formatValue(count);
-  const realNumber = formatValue(value);
-
-  return (
-    <span ref={ref} suppressHydrationWarning>
-      {!mounted ? `${prefix}${realNumber}${suffix}` : `${prefix}${formattedCount}${suffix}`}
-    </span>
-  );
+  return <span ref={ref}>{finalText}</span>;
 }

@@ -15,9 +15,9 @@ import {
   Headphones,
   BookOpen,
 } from 'lucide-react';
-import ShareButtons from '../../components/ShareButtons';
-import ArticleScrollSidebar from '../../components/ArticleScrollSidebar';
-import GermanFlag from '../../components/GermanFlag';
+import ShareButtons from '@/app/components/ShareButtons';
+import ArticleScrollSidebar from '@/app/components/ArticleScrollSidebar';
+import GermanFlag from '@/app/components/GermanFlag';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -143,6 +143,9 @@ function extractHeadings(html: string): string[] {
   return headings.slice(0, 8);
 }
 
+// Unknown slugs get a static 404 without invoking a server function.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
@@ -152,7 +155,7 @@ export async function generateMetadata({ params }: Props) {
   const post = blogPosts.find((p) => p.slug === resolvedParams.slug);
 
   if (!post) {
-    const fallbackUrl = `${SITE_URL}/blog`;
+    const fallbackUrl = `${SITE_URL}/de/blog/`;
     return {
       title: 'Artikel Nicht Gefunden',
       description: 'Der gesuchte Artikel konnte nicht gefunden werden.',
@@ -168,7 +171,7 @@ export async function generateMetadata({ params }: Props) {
       `Lesen Sie den vollständigen ${BRAND} Ratgeber und Tipps für IPTV Streaming in Deutschland.`
   );
 
-  const canonicalUrl = `${SITE_URL}/blog/${post.slug}`;
+  const canonicalUrl = `${SITE_URL}/de/blog/${post.slug}/`;
   const imageUrl = post.image.startsWith('http')
     ? post.image
     : `${SITE_URL}${post.image}`;
@@ -236,7 +239,7 @@ export default async function BlogPostPage({ params }: Props) {
   const readTime = getReadTime(post);
   const displayCategory = getCategoryLabel(post);
   const dateStr = formatDate(post.date);
-  const canonicalUrl = `${SITE_URL}/blog/${post.slug}`;
+  const canonicalUrl = `${SITE_URL}/de/blog/${post.slug}/`;
   const imageUrl = post.image.startsWith('http')
     ? post.image
     : `${SITE_URL}${post.image}`;
@@ -269,7 +272,7 @@ export default async function BlogPostPage({ params }: Props) {
         '@type': 'Person',
         '@id': authorId,
         name: post.author,
-        url: `${SITE_URL}/ueber-uns`,
+        url: `${SITE_URL}/de/about/`,
         jobTitle: 'IPTV Deutschland Spezialist',
         description: `Spezialisiert auf IPTV Streaming-Ratgeber und Setup für deutschsprachige Zuschauer.`,
         knowsAbout: [
@@ -286,7 +289,7 @@ export default async function BlogPostPage({ params }: Props) {
       // ARTICLE (BlogPosting)
       {
         '@type': 'BlogPosting',
-        '@id': `${canonicalUrl}/#article`,
+        '@id': `${canonicalUrl}#article`,
         headline: post.title,
         name: post.title,
         description: post.description || post.excerpt,
@@ -296,7 +299,7 @@ export default async function BlogPostPage({ params }: Props) {
         timeRequired: `PT${readTime}M`,
         image: {
           '@type': 'ImageObject',
-          '@id': `${canonicalUrl}/#primaryimage`,
+          '@id': `${canonicalUrl}#primaryimage`,
           url: imageUrl,
           contentUrl: imageUrl,
           width: 1200,
@@ -310,8 +313,8 @@ export default async function BlogPostPage({ params }: Props) {
         inLanguage: LANGUAGE,
         author: { '@id': authorId },
         publisher: { '@id': orgId },
-        mainEntityOfPage: { '@id': `${canonicalUrl}/#webpage` },
-        isPartOf: { '@id': `${canonicalUrl}/#webpage` },
+        mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+        isPartOf: { '@id': `${canonicalUrl}#webpage` },
         about: articleHeadings.slice(0, 4).map((h) => ({
           '@type': 'Thing',
           name: h,
@@ -327,21 +330,21 @@ export default async function BlogPostPage({ params }: Props) {
         accessMode: ['textual', 'visual'],
         isAccessibleForFree: true,
         copyrightHolder: { '@id': orgId },
-        license: `${SITE_URL}/agb`,
+        license: `${SITE_URL}/agb/`,
       },
 
       // WEBPAGE
       {
         '@type': 'WebPage',
-        '@id': `${canonicalUrl}/#webpage`,
+        '@id': `${canonicalUrl}#webpage`,
         url: canonicalUrl,
         name: post.title,
         description: post.description || post.excerpt,
         inLanguage: LANGUAGE,
         isPartOf: { '@id': websiteId },
-        about: { '@id': `${canonicalUrl}/#article` },
-        primaryImageOfPage: { '@id': `${canonicalUrl}/#primaryimage` },
-        breadcrumb: { '@id': `${canonicalUrl}/#breadcrumb` },
+        about: { '@id': `${canonicalUrl}#article` },
+        primaryImageOfPage: { '@id': `${canonicalUrl}#primaryimage` },
+        breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
         datePublished: post.date,
         dateModified: post.date,
         potentialAction: {
@@ -353,14 +356,14 @@ export default async function BlogPostPage({ params }: Props) {
       // BREADCRUMB
       {
         '@type': 'BreadcrumbList',
-        '@id': `${canonicalUrl}/#breadcrumb`,
+        '@id': `${canonicalUrl}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Startseite', item: SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE_URL}/de/` },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Blog',
-            item: `${SITE_URL}/blog`,
+            item: `${SITE_URL}/de/blog/`,
           },
           {
             '@type': 'ListItem',
@@ -376,7 +379,7 @@ export default async function BlogPostPage({ params }: Props) {
   if (faqs.length > 0) {
     jsonLdGraph['@graph'].push({
       '@type': 'FAQPage',
-      '@id': `${canonicalUrl}/#faq`,
+      '@id': `${canonicalUrl}#faq`,
       mainEntity: faqs.map((f) => ({
         '@type': 'Question',
         name: f.q,
@@ -456,7 +459,7 @@ export default async function BlogPostPage({ params }: Props) {
       {/* BREADCRUMB */}
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-10">
         <Link
-          href="/blog"
+          href="/de/blog/"
           className="inline-flex items-center gap-2 text-[#FFCE00] hover:text-[#FFFFFF] transition-colors font-black text-xs uppercase tracking-widest group"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />

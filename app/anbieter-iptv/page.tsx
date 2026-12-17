@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { CONSTANTS } from '@/lib/seo';
-import GermanFlag from '../components/GermanFlag';
+import GermanFlag from '@/app/components/GermanFlag';
 import {
   PlayCircle,
   ShieldCheck,
@@ -28,9 +28,9 @@ import {
   HelpCircle,
   Globe,
 } from 'lucide-react';
-import { FadeIn, FadeInStagger, FadeInItem } from '../components/AnimatedSection';
+import { FadeIn, FadeInStagger, FadeInItem } from '@/app/components/AnimatedSection';
 
-const PricingSection = dynamic(() => import('../components/PricingSection'), {
+const PricingSection = dynamic(() => import('@/app/components/PricingSection'), {
   loading: () => (
     <div className="min-h-[600px] flex items-center justify-center">
       <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#DD0000] border-t-transparent" />
@@ -38,7 +38,7 @@ const PricingSection = dynamic(() => import('../components/PricingSection'), {
   ),
 });
 
-const PartnerSlider = dynamic(() => import('../components/PartnerSlider'), {
+const PartnerSlider = dynamic(() => import('@/app/components/PartnerSlider'), {
   loading: () => <div className="h-32 bg-transparent max-w-7xl mx-auto" />,
 });
 
@@ -247,12 +247,6 @@ function ScoreBar({ label, score, icon: Icon }: { label: string; score: number; 
 }
 
 export default function AnbieterIPTVPage() {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
   return (
     <div className="flex flex-col min-h-screen bg-[#0a0a0c] text-slate-100 overflow-hidden">
 
@@ -283,13 +277,13 @@ export default function AnbieterIPTVPage() {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-lg mx-auto mb-12">
             <Link
-              href="/preise"
+              href="/de/plans/"
               className="w-full sm:w-auto text-center whitespace-nowrap py-4 px-8 rounded-full bg-[#DD0000] text-white font-black text-sm hover:bg-[#B00000] transition-all hover:scale-105 uppercase tracking-wider shadow-lg shadow-[#DD0000]/30 border border-[#FFCE00]"
             >
               Jetzt IPTV Kaufen
             </Link>
             <Link
-              href="/kostenlos-testen"
+              href="/kostenlos-testen/"
               className="w-full sm:w-auto text-center whitespace-nowrap py-4 px-8 rounded-full bg-white/5 text-white border border-white/20 font-black text-sm hover:bg-white/10 transition-all hover:scale-105 uppercase tracking-wider flex items-center justify-center gap-2 backdrop-blur-md"
             >
               <PlayCircle className="w-5 h-5 text-[#FFCE00]" />
@@ -324,7 +318,7 @@ export default function AnbieterIPTVPage() {
       {/* 2. PARTNER SLIDER                                                  */}
       {/* ================================================================= */}
       <div className="min-h-[128px] bg-[#0a0a0c]">
-        {isMounted ? <PartnerSlider /> : <div className="h-32 bg-transparent" />}
+        <PartnerSlider />
       </div>
 
       {/* ================================================================= */}
@@ -441,7 +435,7 @@ export default function AnbieterIPTVPage() {
       {/* 5. PRICING SECTION (jetzt früh, nach 3 Sektionen)                  */}
       {/* ================================================================= */}
       <div className="min-h-[600px] bg-[#0a0a0c]" id="pricing-section">
-        {isMounted ? <PricingSection /> : <div className="h-[600px] bg-transparent" />}
+        <PricingSection />
       </div>
 
       {/* ================================================================= */}
@@ -497,13 +491,13 @@ export default function AnbieterIPTVPage() {
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
-                  href="/preise"
+                  href="/de/plans/"
                   className="text-center whitespace-nowrap py-4 px-8 rounded-full bg-[#DD0000] text-white font-black text-sm hover:bg-[#B00000] transition-all hover:scale-105 uppercase tracking-wider shadow-lg shadow-[#DD0000]/40 border border-[#FFCE00]"
                 >
                   Jetzt IPTV Kaufen
                 </Link>
                 <Link
-                  href="/kostenlos-testen"
+                  href="/kostenlos-testen/"
                   className="text-center whitespace-nowrap py-4 px-8 rounded-full bg-white/5 text-white border border-white/20 font-black text-sm hover:bg-white/10 transition-all hover:scale-105 uppercase tracking-wider flex items-center justify-center gap-2"
                 >
                   <PlayCircle className="w-5 h-5 text-[#FFCE00]" />
@@ -680,13 +674,13 @@ export default function AnbieterIPTVPage() {
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-lg mx-auto">
                 <Link
-                  href="/preise"
+                  href="/de/plans/"
                   className="w-full sm:w-auto text-center whitespace-nowrap rounded-full bg-[#DD0000] px-8 py-4 text-xs sm:text-sm font-black uppercase tracking-widest text-white hover:bg-[#B00000] transition-all hover:scale-105 shadow-lg shadow-[#DD0000]/30 border border-[#FFCE00]"
                 >
                   Jetzt IPTV Kaufen
                 </Link>
                 <Link
-                  href="/kostenlos-testen"
+                  href="/kostenlos-testen/"
                   className="w-full sm:w-auto text-center whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full bg-[#0a0a0c] border border-[#0a0a0c] px-8 py-4 text-xs sm:text-sm font-black uppercase tracking-widest text-white hover:bg-[#1a1a1e] transition-all hover:scale-105"
                 >
                   <PlayCircle className="w-4 h-4 text-[#FFCE00]" />

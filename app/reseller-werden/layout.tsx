@@ -6,7 +6,7 @@ import { CONSTANTS } from '@/lib/seo';
 const SITE_URL = CONSTANTS.SITE_URL;
 const BRAND = CONSTANTS.BRAND_NAME;
 const YEAR = new Date().getFullYear();
-const PAGE_URL = `${SITE_URL}/reseller`;
+const PAGE_URL = `${SITE_URL}/reseller-werden/`;
 
 // ---------------------------------------------------------------------------
 // SEO SAFETY HELPERS — enforce char limits
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${SITE_URL}/img/blog/article-reseller/cover.webp`,
+        url: `${SITE_URL}/img/structer.webp`,
         width: 1200,
         height: 630,
         alt: `${BRAND} IPTV Reseller Programm Deutschland ${YEAR}`,
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: [`${SITE_URL}/img/blog/article-reseller/cover.webp`],
+    images: [`${SITE_URL}/img/structer.webp`],
   },
   robots: {
     index: true,
@@ -114,23 +114,23 @@ const ResellerSchema = () => {
       // WEBPAGE
       {
         '@type': 'WebPage',
-        '@id': `${PAGE_URL}/#webpage`,
+        '@id': `${PAGE_URL}#webpage`,
         url: PAGE_URL,
         name: `IPTV Reseller Programm Deutschland | ${BRAND}`,
         description: PAGE_DESCRIPTION,
         inLanguage: CONSTANTS.LANGUAGE,
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': `${SITE_URL}/#organization` },
-        breadcrumb: { '@id': `${PAGE_URL}/#breadcrumb` },
-        primaryImageOfPage: { '@id': `${PAGE_URL}/#primaryimage` },
+        breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
+        primaryImageOfPage: { '@id': `${PAGE_URL}#primaryimage` },
       },
 
       // PRIMARY IMAGE
       {
         '@type': 'ImageObject',
-        '@id': `${PAGE_URL}/#primaryimage`,
-        url: `${SITE_URL}/img/blog/article-reseller/cover.webp`,
-        contentUrl: `${SITE_URL}/img/blog/article-reseller/cover.webp`,
+        '@id': `${PAGE_URL}#primaryimage`,
+        url: `${SITE_URL}/img/structer.webp`,
+        contentUrl: `${SITE_URL}/img/structer.webp`,
         width: 1200,
         height: 630,
         caption: `${BRAND} IPTV Reseller Programm Deutschland ${YEAR}`,
@@ -139,9 +139,9 @@ const ResellerSchema = () => {
       // BREADCRUMB
       {
         '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}/#breadcrumb`,
+        '@id': `${PAGE_URL}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Startseite', item: SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE_URL}/de/` },
           {
             '@type': 'ListItem',
             position: 2,
@@ -154,7 +154,7 @@ const ResellerSchema = () => {
       // SERVICE — B2B Offering
       {
         '@type': 'Service',
-        '@id': `${PAGE_URL}/#service`,
+        '@id': `${PAGE_URL}#service`,
         name: `IPTV Reseller Programm Deutschland ${YEAR}`,
         description: `IPTV Reseller werden in Deutschland, Austria und Schweiz. Credits im Großhandel kaufen, Jahresabonnements für 55 € bis 110 € verkaufen und bis zu 83 € Gewinn pro Kunde verdienen.`,
         provider: { '@id': `${SITE_URL}/#organization` },
@@ -204,7 +204,7 @@ const ResellerSchema = () => {
       // PRODUCT + AGGREGATEOFFER
       {
         '@type': 'Product',
-        '@id': `${PAGE_URL}/#product`,
+        '@id': `${PAGE_URL}#product`,
         name: `IPTV Reseller Programm Deutschland`,
         description: `Großhandel IPTV Reseller Credits für Deutschland, Austria und Schweiz. In großen Mengen kaufen, zu eigenem Preis weiterverkaufen.`,
         brand: {
@@ -225,7 +225,7 @@ const ResellerSchema = () => {
       // FAQ SECTION — German
       {
         '@type': 'FAQPage',
-        '@id': `${PAGE_URL}/#faq`,
+        '@id': `${PAGE_URL}#faq`,
         mainEntity: [
           {
             '@type': 'Question',

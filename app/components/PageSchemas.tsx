@@ -78,7 +78,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/preise`,
+        url: `${SITE_URL}/de/plans/`,
         ...commonOfferDefaults,
       },
       {
@@ -88,7 +88,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/preise`,
+        url: `${SITE_URL}/de/plans/`,
         ...commonOfferDefaults,
       },
       {
@@ -98,7 +98,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/preise`,
+        url: `${SITE_URL}/de/plans/`,
         ...commonOfferDefaults,
       },
       {
@@ -108,7 +108,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/preise`,
+        url: `${SITE_URL}/de/plans/`,
         ...commonOfferDefaults,
       },
       {
@@ -118,7 +118,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/preise`,
+        url: `${SITE_URL}/de/plans/`,
         ...commonOfferDefaults,
       },
       {
@@ -128,7 +128,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/preise`,
+        url: `${SITE_URL}/de/plans/`,
         ...commonOfferDefaults,
       },
       {
@@ -138,7 +138,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/preise`,
+        url: `${SITE_URL}/de/plans/`,
         ...commonOfferDefaults,
       },
       {
@@ -148,7 +148,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/preise`,
+        url: `${SITE_URL}/de/plans/`,
         ...commonOfferDefaults,
       },
       {
@@ -158,7 +158,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/preise`,
+        url: `${SITE_URL}/de/plans/`,
         ...commonOfferDefaults,
       },
     ],

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, useEffect } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useInView } from '@/hooks/use-in-view';
 import { CONSTANTS } from '@/lib/seo';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -33,9 +33,9 @@ import {
   Globe,
   Phone,
 } from 'lucide-react';
-import { FadeIn, FadeInStagger, FadeInItem } from '../components/AnimatedSection';
-import ShareButtons from '../components/ShareButtons';
-import GermanFlag from '../components/GermanFlag';
+import { FadeIn, FadeInStagger, FadeInItem } from '@/app/components/AnimatedSection';
+import ShareButtons from '@/app/components/ShareButtons';
+import GermanFlag from '@/app/components/GermanFlag';
 
 // ---------------------------------------------------------------------------
 // SVG Flags — DE, AT, CH, UK (IPTV Kaufen First)
@@ -110,7 +110,7 @@ const stepData = {
         chips: ['36.000 Live TVs', '120.000 Filme & Serien', '4K IPTV & 60FPS', 'Euro Preise'],
         duration: '1 Min',
         icon: ShoppingCart,
-        cta: { label: 'IPTV Kaufen Pakete Ansehen', href: '/preise', type: 'internal' },
+        cta: { label: 'IPTV Kaufen Pakete Ansehen', href: '/de/plans/', type: 'internal' },
         tip: 'Das 12-Monats-VIP Paket spart bis zu 50% und schaltet Priority Frankfurt Server frei.',
       },
       {
@@ -181,7 +181,7 @@ const stepData = {
         chips: ['36.000 Live TVs', '120.000 Filme & Serien', 'Samsung & LG', 'Euro Preise'],
         duration: '1 Min',
         icon: ShoppingCart,
-        cta: { label: 'IPTV Kaufen Pakete Ansehen', href: '/preise', type: 'internal' },
+        cta: { label: 'IPTV Kaufen Pakete Ansehen', href: '/de/plans/', type: 'internal' },
         tip: 'Multi-Screen Pakete eignen sich am besten für Familien, die unterschiedliche Inhalte gleichzeitig schauen.',
       },
       {
@@ -252,7 +252,7 @@ const stepData = {
         chips: ['36.000 Live TVs', '120.000 Filme & Serien', 'iPhone / iPad', 'Apple TV 4K'],
         duration: '1 Min',
         icon: ShoppingCart,
-        cta: { label: 'IPTV Kaufen Pakete Ansehen', href: '/preise', type: 'internal' },
+        cta: { label: 'IPTV Kaufen Pakete Ansehen', href: '/de/plans/', type: 'internal' },
         tip: 'Das VIP Paket schaltet AirPlay 2 Optimierungen für Apple TV Streaming frei.',
       },
       {
@@ -323,7 +323,7 @@ const stepData = {
         chips: ['36.000 Live TVs', '120.000 Filme & Serien', 'Windows & Mac', 'Euro Preise'],
         duration: '1 Min',
         icon: ShoppingCart,
-        cta: { label: 'IPTV Kaufen Pakete Ansehen', href: '/preise', type: 'internal' },
+        cta: { label: 'IPTV Kaufen Pakete Ansehen', href: '/de/plans/', type: 'internal' },
         tip: '2 oder 3 Screen Pakete sind ideal für Home Office Streaming im Hintergrund.',
       },
       {
@@ -449,50 +449,41 @@ const longFormFaqs = [
 // STEP ITEM
 // ---------------------------------------------------------------------------
 function StepItem({ step, index, isLast }: { step: any; index: number; isLast: boolean }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const [ref, isInView] = useInView<HTMLDivElement>({ threshold: 0.2 });
   const Icon = step.icon;
 
   return (
     <div ref={ref} className="relative">
       <div className="flex gap-4 md:gap-6">
         <div className="flex flex-col items-center shrink-0">
-          <motion.div
+          <div
             className={`w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center z-10 transition-all duration-500 ${
               isInView
-                ? 'bg-[#DD0000] shadow-[0_0_25px_rgba(221,0,0,0.4)] scale-110'
-                : 'bg-[#DD0000]/20'
+                ? 'animate-step-pop bg-[#DD0000] shadow-[0_0_25px_rgba(221,0,0,0.4)] scale-110'
+                : '[transform:scale(0)] bg-[#DD0000]/20'
             }`}
-            initial={{ scale: 0 }}
-            animate={{ scale: isInView ? 1 : 0 }}
-            transition={{ duration: 0.4, type: 'spring', delay: index * 0.08 }}
+            style={{ animationDelay: `${index * 0.08}s` }}
           >
             <span className={`text-xl md:text-2xl font-black transition-all duration-300 ${isInView ? 'text-[#f2ebeb]' : 'text-[#DD0000]'}`}>
               {step.number}
             </span>
-          </motion.div>
+          </div>
           {!isLast && (
-            <motion.div
-              className="relative w-0.5 flex-1 min-h-[60px] my-3"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: isInView ? 1 : 0 }}
-              transition={{ delay: index * 0.12 + 0.3 }}
+            <div
+              className={`relative w-0.5 flex-1 min-h-[60px] my-3 transition-opacity duration-300 ${isInView ? 'opacity-100' : 'opacity-0'}`}
+              style={{ transitionDelay: `${index * 0.12 + 0.3}s` }}
             >
-              <motion.div
-                className="absolute top-0 left-1/2 -translate-x-1/2 w-0.5 bg-gradient-to-b from-[#DD0000] to-[#8C0000]"
-                initial={{ height: 0 }}
-                animate={{ height: isInView ? '100%' : 0 }}
-                transition={{ duration: 0.8, delay: index * 0.12 + 0.2 }}
+              <div
+                className={`absolute top-0 left-1/2 -translate-x-1/2 w-0.5 bg-gradient-to-b from-[#DD0000] to-[#8C0000] transition-[height] duration-[800ms] ${isInView ? 'h-full' : 'h-0'}`}
+                style={{ transitionDelay: `${index * 0.12 + 0.2}s` }}
               />
-            </motion.div>
+            </div>
           )}
         </div>
 
-        <motion.div
-          className="flex-1 pb-10 md:pb-12"
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: isInView ? 1 : 0, x: isInView ? 0 : -30 }}
-          transition={{ duration: 0.5, delay: index * 0.08 }}
+        <div
+          className={`flex-1 pb-10 md:pb-12 transition duration-500 ${isInView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-[30px]'}`}
+          style={{ transitionDelay: `${index * 0.08}s` }}
         >
           <div className={`bg-[#f2ebeb] border-2 rounded-2xl p-5 md:p-6 transition-all duration-500 ${isInView ? 'border-[#DD0000] shadow-[0_10px_35px_rgba(221,0,0,0.12)]' : 'border-white/5'}`}>
             <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -579,12 +570,7 @@ function StepItem({ step, index, isLast }: { step: any; index: number; isLast: b
             )}
 
             {isInView && step.tip && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.2 }}
-                className="p-3 rounded-xl bg-[#0a0a0c]/5 border border-[#DD0000]/20 flex gap-2.5"
-              >
+              <div className="animate-tip p-3 rounded-xl bg-[#0a0a0c]/5 border border-[#DD0000]/20 flex gap-2.5">
                 <div className="w-6 h-6 rounded-md bg-[#DD0000]/20 flex items-center justify-center shrink-0">
                   <AlertCircle className="w-3.5 h-3.5 text-[#DD0000]" />
                 </div>
@@ -592,10 +578,10 @@ function StepItem({ step, index, isLast }: { step: any; index: number; isLast: b
                   <p className="text-[#DD0000] font-black text-[10px] uppercase tracking-wider">Pro Tipp</p>
                   <p className="text-[#0a0a0c]/75 text-xs font-medium mt-0.5">{step.tip}</p>
                 </div>
-              </motion.div>
+              </div>
             )}
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   );
@@ -763,7 +749,7 @@ export default function SetupPage() {
               <MessageCircle className="w-5 h-5" /> <span>Kostenlos IPTV Testen</span>
             </a>
             <Link
-              href="/preise"
+              href="/de/plans/"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#0a0a0c] text-[#FFFFFF] hover:bg-[#FFCE00] hover:text-[#0a0a0c] transition-all duration-300 px-8 sm:px-10 py-4 rounded-full font-black text-sm uppercase tracking-widest shadow-2xl border-2 border-[#FFCE00]"
             >
               Pakete Ansehen <ArrowRight className="w-5 h-5" />
@@ -841,13 +827,7 @@ export default function SetupPage() {
         </div>
 
         {/* Success Card */}
-        <motion.div
-          className="text-center mt-12 p-6 sm:p-8 md:p-10 rounded-3xl bg-[#f2ebeb] border-4 border-[#DD0000] shadow-2xl"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
+        <FadeIn className="[--reveal-duration:0.5s] text-center mt-12 p-6 sm:p-8 md:p-10 rounded-3xl bg-[#f2ebeb] border-4 border-[#DD0000] shadow-2xl">
           <CheckCircle2 className="w-12 h-12 sm:w-14 sm:h-14 text-[#DD0000] mx-auto mb-4" />
           <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-[#0a0a0c] uppercase tracking-tight mb-3 inline-flex items-center gap-3">
             IPTV Kaufen Setup Abgeschlossen!
@@ -857,14 +837,14 @@ export default function SetupPage() {
             Sie sind bereit zu streamen mit IPTV Smarters Pro oder IBO Player Pro. Genießen Sie 36.000 Live TVs und 120.000 Filme und Serien.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full max-w-md mx-auto">
-            <Link href="/" className="w-full sm:w-auto text-center whitespace-nowrap px-6 py-4 rounded-full bg-[#DD0000] text-[#f2ebeb] font-black text-sm uppercase tracking-widest transition-transform hover:scale-105">
+            <Link href="/de/" className="w-full sm:w-auto text-center whitespace-nowrap px-6 py-4 rounded-full bg-[#DD0000] text-[#f2ebeb] font-black text-sm uppercase tracking-widest transition-transform hover:scale-105">
               Zurück zur Startseite
             </Link>
-            <Link href="/preise" className="w-full sm:w-auto text-center whitespace-nowrap px-6 py-4 rounded-full bg-[#0a0a0c] text-[#FFFFFF] font-black text-sm uppercase tracking-widest transition-transform hover:scale-105 border-2 border-[#DD0000]">
+            <Link href="/de/plans/" className="w-full sm:w-auto text-center whitespace-nowrap px-6 py-4 rounded-full bg-[#0a0a0c] text-[#FFFFFF] font-black text-sm uppercase tracking-widest transition-transform hover:scale-105 border-2 border-[#DD0000]">
               IPTV Pakete Ansehen
             </Link>
           </div>
-        </motion.div>
+        </FadeIn>
       </section>
 
       {/* ==========================================================

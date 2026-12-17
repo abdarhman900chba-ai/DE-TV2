@@ -1,53 +1,40 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { ReactNode } from 'react';
+import { createContext, ReactNode, useContext } from 'react';
+import { useInView } from '@/hooks/use-in-view';
 
-export function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode, delay?: number, className?: string }) {
+type Props = { children: ReactNode; className?: string };
+
+// The reveal is a CSS *animation*, not a transition, so it never overrides an
+// element's own `transition` classes (card hover lift, border and shadow fades).
+const state = (shown: boolean) => (shown ? 'in' : 'pending');
+
+export function FadeIn({ children, className = '' }: Props) {
+  const [ref, shown] = useInView<HTMLDivElement>({ rootMargin: '-50px' });
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.7, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
-      className={className}
-    >
+    <div ref={ref} data-reveal={state(shown)} className={`reveal ${className}`}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
-export function FadeInStagger({ children, className = "" }: { children: ReactNode, className?: string }) {
+// The group is observed as a whole; its items then appear one after another.
+const StaggerContext = createContext(true);
+
+export function FadeInStagger({ children, className = '' }: Props) {
+  const [ref, shown] = useInView<HTMLDivElement>({ rootMargin: '-50px' });
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-50px" }}
-      variants={{
-        visible: {
-          transition: {
-            staggerChildren: 0.15,
-          },
-        },
-        hidden: {},
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} className={`reveal-stagger ${className}`}>
+      <StaggerContext.Provider value={shown}>{children}</StaggerContext.Provider>
+    </div>
   );
 }
 
-export function FadeInItem({ children, className = "" }: { children: ReactNode, className?: string }) {
+export function FadeInItem({ children, className = '' }: Props) {
+  const shown = useContext(StaggerContext);
   return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0, y: 30 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] } }
-      }}
-      className={className}
-    >
+    <div data-reveal={state(shown)} className={`reveal reveal-item ${className}`}>
       {children}
-    </motion.div>
+    </div>
   );
 }

@@ -3,11 +3,11 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import PricingSection from '../components/PricingSection';
-import ShareButtons from '../components/ShareButtons';
-import { FadeIn, FadeInStagger, FadeInItem } from '../components/AnimatedSection';
+import PricingSection from '@/app/components/PricingSection';
+import ShareButtons from '@/app/components/ShareButtons';
+import { FadeIn, FadeInStagger, FadeInItem } from '@/app/components/AnimatedSection';
 import { CONSTANTS } from '@/lib/seo';
-import GermanFlag from '../components/GermanFlag';
+import GermanFlag from '@/app/components/GermanFlag';
 import {
   ShieldCheck,
   Zap,
@@ -556,7 +556,7 @@ export default function PricingPage() {
                 IPTV Paket Wählen
               </Link>
               <Link
-                href="/einrichtung"
+                href="/einrichtung/"
                 className="w-full sm:w-auto text-center whitespace-nowrap px-8 py-4 rounded-full bg-white text-[#DD0000] font-black uppercase tracking-widest text-sm transition-transform hover:scale-105 border-2 border-white"
               >
                 IPTV Einrichtungsanleitung

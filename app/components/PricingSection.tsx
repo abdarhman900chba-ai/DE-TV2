@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { FadeIn, FadeInStagger, FadeInItem } from './AnimatedSection';
 import { CONSTANTS } from '@/lib/seo';
 import {
@@ -19,51 +18,47 @@ import {
 // ---------------------------------------------------------------------------
 // Payment Method SVG Icons
 // ---------------------------------------------------------------------------
+const SHELL_CLASS =
+  'flex items-center justify-center h-8 w-12 rounded-md overflow-hidden shrink-0 transition-transform duration-300 hover:scale-110';
+
 const PaymentIcons = ({ variant = 'light' }: { variant?: 'light' | 'dark' }) => {
   const isDark = variant === 'dark';
   const shellBg = isDark ? '#09090B' : '#FFFFFF';
   const shellBorder = isDark ? 'rgba(255,206,0,0.35)' : '#E4E4E7';
 
-  const Shell = ({ children }: { children: React.ReactNode }) => (
-    <div
-      className="flex items-center justify-center h-8 w-12 rounded-md overflow-hidden shrink-0 transition-transform duration-300 hover:scale-110"
-      style={{ backgroundColor: shellBg, border: `1px solid ${shellBorder}` }}
-    >
-      {children}
-    </div>
-  );
+  const shellStyle = { backgroundColor: shellBg, border: `1px solid ${shellBorder}` };
 
   return (
     <div className="grid grid-cols-5 gap-2 items-center">
-      <Shell>
+      <div className={SHELL_CLASS} style={shellStyle}>
         <svg viewBox="0 0 48 32" className="h-5 w-auto" xmlns="http://www.w3.org/2000/svg">
           <text x="24" y="22" textAnchor="middle" fontFamily="Helvetica, Arial, sans-serif" fontSize="14" fontWeight="900" fontStyle="italic" fill={isDark ? '#FFFFFF' : '#1434CB'} letterSpacing="-0.5">VISA</text>
         </svg>
-      </Shell>
-      <Shell>
+      </div>
+      <div className={SHELL_CLASS} style={shellStyle}>
         <svg viewBox="0 0 48 32" className="h-5 w-auto" xmlns="http://www.w3.org/2000/svg">
           <circle cx="19" cy="16" r="9" fill="#EB001B" />
           <circle cx="29" cy="16" r="9" fill="#F79E1B" />
           <path d="M24 8.5a9 9 0 000 15 9 9 0 000-15z" fill="#FF5F00" />
         </svg>
-      </Shell>
-      <Shell>
+      </div>
+      <div className={SHELL_CLASS} style={shellStyle}>
         <svg viewBox="0 0 48 32" className="h-5 w-auto" xmlns="http://www.w3.org/2000/svg">
           <text x="24" y="21" textAnchor="middle" fontFamily="Helvetica, Arial, sans-serif" fontSize="11" fontWeight="900" fontStyle="italic" fill="#003087">Pay</text>
           <text x="24" y="27" textAnchor="middle" fontFamily="Helvetica, Arial, sans-serif" fontSize="9" fontWeight="800" fontStyle="italic" fill="#0079C1">Pal</text>
         </svg>
-      </Shell>
-      <Shell>
+      </div>
+      <div className={SHELL_CLASS} style={shellStyle}>
         <svg viewBox="0 0 48 32" className="h-5 w-auto" xmlns="http://www.w3.org/2000/svg">
           <text x="24" y="21" textAnchor="middle" fontFamily="Helvetica, Arial, sans-serif" fontSize="12" fontWeight="900" fill="#003399">SEPA</text>
         </svg>
-      </Shell>
-      <Shell>
+      </div>
+      <div className={SHELL_CLASS} style={shellStyle}>
         <svg viewBox="0 0 48 32" className="h-5 w-auto" xmlns="http://www.w3.org/2000/svg">
           <circle cx="24" cy="16" r="10" fill="#F7931A" />
           <text x="24" y="21" textAnchor="middle" fontFamily="Helvetica, Arial, sans-serif" fontSize="14" fontWeight="900" fill="#FFFFFF">₿</text>
         </svg>
-      </Shell>
+      </div>
     </div>
   );
 };
@@ -78,20 +73,19 @@ const AnimatedPrice = ({
   value: number;
   className?: string;
 }) => {
+  // The old price leaves first, then the new one drops in.
+  const [shown, setShown] = useState(value);
+  const leaving = shown !== value;
+
   return (
     <span className={`inline-flex items-baseline ${className ?? ''}`}>
-      <AnimatePresence mode="wait">
-        <motion.span
-          key={value}
-          initial={{ opacity: 0, y: -25, scale: 0.7 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 25, scale: 0.7 }}
-          transition={{ duration: 0.35, type: 'spring', stiffness: 200, damping: 18 }}
-          className="inline-block"
-        >
-          {value} €
-        </motion.span>
-      </AnimatePresence>
+      <span
+        key={shown}
+        className={`inline-block ${leaving ? 'animate-price-out' : 'animate-price-in'}`}
+        onAnimationEnd={() => leaving && setShown(value)}
+      >
+        {shown} €
+      </span>
     </span>
   );
 };

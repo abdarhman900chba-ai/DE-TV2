@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { CONSTANTS } from '@/lib/seo';
-import GermanFlag from '../components/GermanFlag';
+import GermanFlag from '@/app/components/GermanFlag';
 import {
   ArrowRight,
   BadgeDollarSign,
@@ -27,7 +27,7 @@ import {
   Wallet,
   Zap,
 } from 'lucide-react';
-import { FadeIn, FadeInStagger, FadeInItem } from '../components/AnimatedSection';
+import { FadeIn, FadeInStagger, FadeInItem } from '@/app/components/AnimatedSection';
 
 const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 const BRAND = CONSTANTS.BRAND_NAME;
@@ -821,7 +821,7 @@ export default function ResellerPage() {
                   Per WhatsApp Starten
                 </a>
                 <Link
-                  href="/preise"
+                  href="/de/plans/"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#FFCE00] text-[#8C0000] font-black text-sm uppercase tracking-widest hover:scale-105 transition-all shadow-xl whitespace-nowrap"
                 >
                   Kunden Pakete

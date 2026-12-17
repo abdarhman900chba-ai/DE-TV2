@@ -1,6 +1,6 @@
 import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
 import Link from 'next/link';
-import GermanFlag from '../components/GermanFlag';
+import GermanFlag from '@/app/components/GermanFlag';
 import {
   Award,
   Globe,
@@ -21,7 +21,7 @@ import {
 
 const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/ueber-uns`;
+const PAGE_URL = `${SITE_URL}/de/about/`;
 
 // ---------------------------------------------------------------------------
 // METADATA
@@ -29,7 +29,7 @@ const PAGE_URL = `${SITE_URL}/ueber-uns`;
 export const metadata = generateSEOMetadata(
   'Über Uns',
   `Entdecken Sie die Geschichte hinter ${BRAND}, dem vertrauenswürdigen Anbieter IPTV für Deutschland mit 36.000+ Live TVs in 4K IPTV und 99,9% Uptime.`,
-  '/ueber-uns'
+  '/de/about/'
 );
 
 // ---------------------------------------------------------------------------
@@ -41,7 +41,7 @@ const AboutPageSchema = () => {
     '@graph': [
       {
         '@type': 'AboutPage',
-        '@id': `${PAGE_URL}/#about`,
+        '@id': `${PAGE_URL}#about`,
         url: PAGE_URL,
         name: `Über ${BRAND}`,
         description: `Erfahren Sie mehr über ${BRAND}, den vertrauenswürdigen Anbieter IPTV für Deutschland mit 36.000+ Live TVs, 120.000+ Filme und Serien und 15.000+ zufriedenen Kunden in Deutschland, Österreich und der Schweiz.`,
@@ -51,9 +51,9 @@ const AboutPageSchema = () => {
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}/#breadcrumb`,
+        '@id': `${PAGE_URL}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Startseite', item: SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE_URL}/de/` },
           { '@type': 'ListItem', position: 2, name: 'Über Uns', item: PAGE_URL },
         ],
       },
@@ -151,7 +151,7 @@ export default function AboutPage() {
           </p>
           <div className="w-full sm:w-auto mt-2">
             <Link
-              href="/preise"
+              href="/de/plans/"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#FFCE00] text-[#8C0000] hover:bg-[#0a0a0c] hover:text-[#FFCE00] hover:scale-105 transition-all duration-300 px-10 py-4 rounded-full font-black text-sm uppercase tracking-widest shadow-2xl"
             >
               <span>IPTV Abonnements Ansehen</span>
@@ -347,13 +347,13 @@ export default function AboutPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full max-w-md mx-auto px-4">
               <Link
-                href="/preise"
+                href="/de/plans/"
                 className="w-full sm:w-auto text-center px-8 py-4 rounded-full bg-[#DD0000] text-[#FFFFFF] font-black text-sm uppercase tracking-widest transition-transform hover:scale-105 shadow-md border border-[#FFCE00]/30"
               >
                 IPTV Paket Wählen
               </Link>
               <Link
-                href="/einrichtung"
+                href="/einrichtung/"
                 className="w-full sm:w-auto text-center px-8 py-4 rounded-full bg-[#0a0a0c] text-[#FFFFFF] font-black text-sm uppercase tracking-widest border-2 border-[#DD0000] transition-transform hover:scale-105"
               >
                 Einrichtungsanleitung
@@ -365,7 +365,7 @@ export default function AboutPage() {
         {/* Back Link */}
         <div className="mt-16 pt-8 border-t border-white/10 text-center">
           <Link
-            href="/"
+            href="/de/"
             className="inline-flex items-center gap-2 text-[#FFCE00] hover:text-[#FFFFFF] transition-colors font-black text-xs uppercase tracking-widest"
           >
             ← Zurück zur Startseite

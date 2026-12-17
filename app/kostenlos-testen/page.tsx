@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
 import { CONSTANTS } from '@/lib/seo';
-import GermanFlag from '../components/GermanFlag';
+import GermanFlag from '@/app/components/GermanFlag';
 import {
   PlayCircle,
   ShieldCheck,
@@ -23,7 +23,7 @@ import {
   CreditCard,
   Clock,
 } from 'lucide-react';
-import { FadeIn, FadeInStagger, FadeInItem } from '../components/AnimatedSection';
+import { FadeIn, FadeInStagger, FadeInItem } from '@/app/components/AnimatedSection';
 
 const WHATSAPP_BASE = CONSTANTS.CONTACT.whatsappUrl;
 
@@ -132,7 +132,7 @@ export default function FreeTrialPage() {
               Kostenlos IPTV Testen
             </button>
             <Link
-              href="/preise"
+              href="/de/plans/"
               className="w-full sm:w-auto text-center whitespace-nowrap py-3.5 px-8 rounded-full bg-[#1A1A1E]/80 text-[#f2ebeb] border border-[#FAFAFA]/20 font-black text-sm hover:bg-[#FAFAFA]/10 transition-all hover:scale-105 uppercase tracking-wider flex items-center justify-center gap-2 shrink-0 backdrop-blur-md"
             >
               <PlayCircle className="w-5 h-5 text-[#FFCE00] shrink-0" /> IPTV Pakete Ansehen
@@ -490,7 +490,7 @@ export default function FreeTrialPage() {
                   <MessageCircle className="h-4 w-4 shrink-0" /> Kostenlosen Test Starten
                 </button>
                 <Link
-                  href="/preise"
+                  href="/de/plans/"
                   className="w-full sm:w-auto text-center whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-2xl border border-[#DD0000]/30 bg-[#FAFAFA] px-8 py-4 text-xs sm:text-sm font-black uppercase tracking-widest text-[#1A1A1E] hover:bg-[#DD0000]/10 transition-all hover:scale-105 shrink-0 shadow-sm"
                 >
                   IPTV Pakete Ansehen
